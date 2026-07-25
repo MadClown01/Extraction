@@ -6,11 +6,6 @@ public class PlayerController : MonoBehaviour
 {
 	public float Speed = 5f;
 
-	void Awake()
-	{
-		rb = GetComponent<Rigidbody2D>();
-	}
-
     void Update()
     {
         float moveHorizontal = Keyboard.current.aKey.isPressed ? -1 :

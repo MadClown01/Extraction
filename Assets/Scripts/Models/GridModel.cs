@@ -5,19 +5,19 @@ namespace Models
         public int Width { get; }
         public int Height { get; }
 
-        private readonly BlockModel[,] blocks;
+        private readonly TileModel[,] blocks;
 
         public GridModel(int width, int height)
         {
             Width = width;
             Height = height;
-            blocks = new BlockModel[width, height];
+            blocks = new TileModel[width, height];
 
             for (int x = 0; x < width; x++)
             {
                 for (int y = 0; y < height; y++)
                 {
-                    BlockModel block = new BlockModel(x, y, BlockTypeEnum.Rock);
+                    TileModel block = new TileModel(x, y, TileTypeEnum.Rock);
                     blocks[x, y] = block;
                 }
             }

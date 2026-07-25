@@ -1,6 +1,6 @@
 namespace Models
 {
-	public enum BlockTypeEnum
+	public enum TileTypeEnum
 	{
 		Air,
 		Rock,

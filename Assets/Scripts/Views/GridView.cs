@@ -4,7 +4,8 @@ namespace Views
 {
 	public class GridView : MonoBehaviour
 	{
-		public GameObject BlockPrefab;
+		public GameObject TilePrefabAir;
+		public GameObject TilePrefabRock;
 
 		public void Render(int width,  int height)
 		{
@@ -13,7 +14,9 @@ namespace Views
 				for (int y = 0; y < height; y++)
 				{
 					Vector3 position = new Vector3(x, y, 0);
-					GameObject block = Instantiate(BlockPrefab, position, Quaternion.identity, transform);
+					GameObject tilePrefab = y >= 2 ? TilePrefabAir : TilePrefabRock;
+
+					Instantiate(tilePrefab, position, Quaternion.identity, transform);
 				}
 			}
 		}

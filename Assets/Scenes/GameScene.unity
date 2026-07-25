@@ -645,7 +645,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b84a7dea6e05844781c9f088fc26702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridController
-  BlockPrefab: {fileID: 6206578866722062029, guid: f02b8556a941b2d4199fe24d7877d532, type: 3}
+  TilePrefabAir: {fileID: 6206578866722062029, guid: 6ddaf0c86fcf642468b32898b292d1d4, type: 3}
+  TilePrefabRock: {fileID: 6206578866722062029, guid: f02b8556a941b2d4199fe24d7877d532, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ namespace Presenters
             this.model = model;
             this.view = view;
 
-            //view.Bind
+            view.Render(model.Width, model.Height);
         }
     }
 }

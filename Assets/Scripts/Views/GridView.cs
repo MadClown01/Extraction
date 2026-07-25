@@ -6,11 +6,11 @@ namespace Views
 	{
 		public GameObject BlockPrefab;
 
-		public void Awake()
+		public void Render(int width,  int height)
 		{
-			for (int x = 0; x < 10; x++)
+			for (int x = 0; x < width; x++)
 			{
-				for (int y = 0; y < 3; y++)
+				for (int y = 0; y < height; y++)
 				{
 					Vector3 position = new Vector3(x, y, 0);
 					GameObject block = Instantiate(BlockPrefab, position, Quaternion.identity, transform);

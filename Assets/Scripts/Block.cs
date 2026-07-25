@@ -1,14 +1,11 @@
 using UnityEngine;
 
-namespace Logic
+public class Block : MonoBehaviour
 {
-    public class Block
-    {
-        public BlockTypeEnum Type { get; private set; }
+	public BlockTypeEnum Type { get; private set; }
 
-        public Block(BlockTypeEnum type)
-        {
-            Type = type;
-        }
-    }
+	public Block(BlockTypeEnum type)
+	{
+		Type = type;
+	}
 }

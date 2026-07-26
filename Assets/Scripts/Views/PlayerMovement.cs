@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 namespace Views
 {
 	[RequireComponent(typeof(Rigidbody2D))]
-	public class PlayerController : MonoBehaviour
+	public class PlayerMovement : MonoBehaviour
 	{
 		public float Speed = 5f;
 

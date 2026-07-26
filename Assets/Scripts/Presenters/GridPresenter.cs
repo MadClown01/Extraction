@@ -3,16 +3,11 @@ using Views;
 
 namespace Presenters
 {
-	public class GridPresenter
+	public class GridPresenter : AbstractPresenter<GridModel, GridView>
 	{
-		public readonly GridModel model;
-		public readonly GridView view;
-		public GridPresenter(GridModel model, GridView view)
+		public GridPresenter(GridModel model, GridView view) : base(model, view)
 		{
-			this.model = model;
-			this.view = view;
-
-			view.Render(model.Width, model.Height);
+			View.Render(Model.Width, Model.Height);
 		}
 	}
 }

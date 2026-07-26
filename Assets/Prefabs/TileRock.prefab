@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4555283199669602953}
   - component: {fileID: 2336737156133620870}
   - component: {fileID: 2240032933062458300}
+  - component: {fileID: -2726846223414399103}
   m_Layer: 0
   m_Name: TileRock
   m_TagString: Untagged
@@ -139,3 +140,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.54, y: 0.49}
   m_EdgeRadius: 0
+--- !u!114 &-2726846223414399103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6206578866722062029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3338b97a222d9a04d87a72448459c0a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Views.TileView

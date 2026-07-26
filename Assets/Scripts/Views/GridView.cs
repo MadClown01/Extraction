@@ -14,7 +14,7 @@ namespace Views
 				for (int y = 0; y < height; y++)
 				{
 					Vector3 position = new Vector3(x, y, 0);
-					GameObject tilePrefab = y >= 2 ? TilePrefabAir : TilePrefabRock;
+					GameObject tilePrefab = y >= 5 ? TilePrefabAir : TilePrefabRock;
 
 					Instantiate(tilePrefab, position, Quaternion.identity, transform);
 				}

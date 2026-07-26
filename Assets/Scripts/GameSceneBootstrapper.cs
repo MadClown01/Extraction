@@ -13,7 +13,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	private void Awake()
 	{
-		var gridModel = new GridModel(10, 10);
+		var gridModel = new GridModel(100, 100);
 		gridPresenter = new GridPresenter(gridModel, gridView);
 	}
 

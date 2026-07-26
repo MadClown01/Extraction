@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 128322466}
   - component: {fileID: 128322465}
   - component: {fileID: 128322467}
+  - component: {fileID: 128322468}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -300,6 +301,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   Speed: 5
+--- !u!114 &128322468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128322462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2a5bc7d100ddc94980d28147027ab0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Views.PlayerCollision
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

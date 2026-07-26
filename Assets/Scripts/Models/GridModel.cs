@@ -1,3 +1,5 @@
+using Domain;
+
 namespace Models
 {
 	public class GridModel

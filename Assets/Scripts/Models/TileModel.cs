@@ -1,3 +1,5 @@
+using Domain;
+
 namespace Models
 {
 	public class TileModel
@@ -7,6 +9,14 @@ namespace Models
 		public TileModel(int x, int y, TileTypeEnum type)
 		{
 			Type = type;
+		}
+
+		public void Mine()
+		{
+			if (Type == TileTypeEnum.Rock)
+			{
+				Type = TileTypeEnum.Air;
+			}
 		}
 	}
 }

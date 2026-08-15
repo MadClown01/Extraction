@@ -7,17 +7,13 @@ namespace Views
 		public GameObject TilePrefabAir;
 		public GameObject TilePrefabRock;
 
-		public void Render(int width,  int height)
+		public void Render(TileView[,] blocks)
 		{
-			for (int x = 0; x < width; x++)
+			foreach (TileView block in blocks)
 			{
-				for (int y = 0; y < height; y++)
-				{
-					Vector3 position = new Vector3(x, y, 0);
-					GameObject tilePrefab = y >= 5 ? TilePrefabAir : TilePrefabRock;
-
-					Instantiate(tilePrefab, position, Quaternion.identity, transform);
-				}
+				Vector2 position = new Vector2(block.X, block.Y);
+				GameObject tilePrefab = block.Y >= 5 ? TilePrefabAir : TilePrefabRock;
+				Instantiate(tilePrefab, position, Quaternion.identity, transform);
 			}
 		}
 	}

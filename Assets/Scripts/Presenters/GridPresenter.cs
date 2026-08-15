@@ -1,4 +1,6 @@
+using Domain;
 using Models;
+using UnityEngine;
 using Views;
 
 namespace Presenters
@@ -7,7 +9,17 @@ namespace Presenters
 	{
 		public GridPresenter(GridModel model, GridView view) : base(model, view)
 		{
-			View.Render(Model.Width, Model.Height);
+			// build tile views based on model
+			foreach (var tileModel in model.Blocks)
+			{
+				var prefab = tileModel.Type == TileTypeEnum.Rock ? View.TilePrefabRock : View.TilePrefabAir;
+
+				var tileView = GameObject.Instantiate(
+					prefab,
+					new Vector2(tileModel.X, tileModel.Y),
+					Quaternion.identity
+				);
+			}
 		}
 	}
 }

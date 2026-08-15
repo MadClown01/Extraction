@@ -21,10 +21,15 @@ namespace Presenters
 
 				TileView.Instantiate(
 					prefab,
-					new Vector2(tileModel.X, 0 - tileModel.Y),
+					GridToWorld(tileModel.X, tileModel.Y),
 					Quaternion.identity
 				);
 			}
+		}
+
+		public Vector2 GridToWorld(int x, int y)
+		{
+			return new Vector2(x, 0 - y);
 		}
 	}
 }

@@ -396,9 +396,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fb1b3608f322334faf92d1e41b7370f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  thrust: 40
-  maxHorizontalSpeed: 10
-  maxVerticalSpeed: 10
+  thrust: 30
+  maxSpeed: 8
   rb: {fileID: 128322466}
 --- !u!114 &128322468
 MonoBehaviour:

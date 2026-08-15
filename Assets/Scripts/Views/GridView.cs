@@ -12,9 +12,7 @@ namespace Views
 		{
 			foreach (TileView block in blocks)
 			{
-				Vector2 position = new Vector2(block.X, block.Y);
-				GameObject tilePrefab = block.Y >= 5 ? TilePrefabAir : TilePrefabRock;
-				Instantiate(tilePrefab, position, Quaternion.identity, transform);
+
 			}
 		}
 	}

@@ -3,20 +3,41 @@ using UnityEngine.InputSystem;
 
 namespace Views
 {
-	[RequireComponent(typeof(Rigidbody2D))]
 	public class PlayerMovement : MonoBehaviour
 	{
-		public float Speed = 5f;
+		[Header("Movement")]
+		[SerializeField] private float thrust = 40f;
+		[SerializeField] private float maxSpeed = 10f;
 
-		void Update()
+		[SerializeField] private Rigidbody2D rb;
+		private Vector2 input;
+
+		private void Update()
 		{
-			float moveHorizontal = Keyboard.current.aKey.isPressed ? -1 :
-						 Keyboard.current.dKey.isPressed ? 1 : 0;
+			input = Vector2.zero;
 
-			float moveVertical = Keyboard.current.wKey.isPressed ? -1 : 0 ;
+			if (Keyboard.current.aKey.isPressed)
+				input.x -= 1;
 
-			transform.Translate(Vector3.right * moveHorizontal * Time.deltaTime * Speed);
-			transform.Translate(Vector3.down * moveVertical * Time.deltaTime * Speed);
+			if (Keyboard.current.dKey.isPressed)
+				input.x += 1;
+
+			if (Keyboard.current.wKey.isPressed)
+				input.y += 1;
+
+			if (Keyboard.current.sKey.isPressed)
+				input.y -= 1;
+		}
+
+		private void FixedUpdate()
+		{
+			rb.AddForce(input * thrust);
+
+			// Clamp the player's total velocity to one maximum speed.
+			rb.linearVelocity = Vector2.ClampMagnitude(
+				rb.linearVelocity,
+				maxSpeed
+			);
 		}
 	}
 }

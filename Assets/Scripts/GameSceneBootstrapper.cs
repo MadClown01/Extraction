@@ -14,15 +14,28 @@ public class GameSceneBootstrapper : MonoBehaviour
 	// Presenters
 	private GridPresenter gridPresenter;
 
+	// Models
+	private GamestateModel gamestateModel;
+
 	private void Awake()
 	{
 		var gridModel = new GridModel();
 		var gridPopulator = new GridPopulator(gridModel, gridWidth, gridHeight);
 		gridPresenter = new GridPresenter(gridModel, gridView);
+
+		gamestateModel = new GamestateModel();
 	}
 
-	private void OnDestroy()
+	private void Update()
 	{
-		//gridPresenter.Dispose();
+		if (gamestateModel is null)
+		{
+			Debug.Log("it's null");
+		}
+		else
+		{
+			Debug.Log(gamestateModel.money);
+			gamestateModel.Update();
+		}
 	}
 }

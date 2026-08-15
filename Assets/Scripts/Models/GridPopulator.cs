@@ -13,17 +13,16 @@ namespace Models
 				for (int y = 0; y < height; y++)
 				{
 					var rng = new System.Random().Next(0, 100);
-
-					TileModel block;
+					TileTypeEnum tileType;
 					if (rng < 10)
 					{
-						block = new TileModel(x, y, TileTypeEnum.Ore);
-						
+						tileType = TileTypeEnum.Ore;
 					}
 					else
 					{
-						block = new TileModel(x, y, TileTypeEnum.Rock);
+						tileType = TileTypeEnum.Rock;
 					}
+					TileModel block = new TileModel(x, y, tileType);
 					blocks[x, y] = block;
 				}
 			}

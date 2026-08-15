@@ -6,6 +6,7 @@ namespace Views
 	{
 		public GameObject TilePrefabAir;
 		public GameObject TilePrefabRock;
+		public GameObject TilePrefabOre;
 
 		public void Render(TileView[,] blocks)
 		{

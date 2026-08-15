@@ -12,7 +12,12 @@ namespace Presenters
 			// build tile views based on model
 			foreach (var tileModel in model.Blocks)
 			{
-				var prefab = tileModel.Type == TileTypeEnum.Rock ? View.TilePrefabRock : View.TilePrefabAir;
+				var prefab =  (tileModel.Type) switch
+				{
+					TileTypeEnum.Rock => view.TilePrefabRock,
+					TileTypeEnum.Ore => view.TilePrefabOre,
+					_ => view.TilePrefabAir
+				};
 
 				var tileView = GameObject.Instantiate(
 					prefab,

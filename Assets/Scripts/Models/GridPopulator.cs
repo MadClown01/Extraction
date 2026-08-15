@@ -1,4 +1,4 @@
-using Domain;
+using Domain; 
 
 namespace Models
 {
@@ -12,7 +12,18 @@ namespace Models
 			{
 				for (int y = 0; y < height; y++)
 				{
-					TileModel block = new TileModel(x, y, TileTypeEnum.Rock);
+					var rng = new System.Random().Next(0, 100);
+
+					TileModel block;
+					if (rng < 10)
+					{
+						block = new TileModel(x, y, TileTypeEnum.Ore);
+						
+					}
+					else
+					{
+						block = new TileModel(x, y, TileTypeEnum.Rock);
+					}
 					blocks[x, y] = block;
 				}
 			}

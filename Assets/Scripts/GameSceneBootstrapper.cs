@@ -5,6 +5,9 @@ using Views;
 
 public class GameSceneBootstrapper : MonoBehaviour
 {
+	[SerializeField] private int gridWidth = 20;
+	[SerializeField] private int gridHeight = 30;
+
 	// Views
 	[SerializeField] private GridView gridView;
 
@@ -14,7 +17,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 	private void Awake()
 	{
 		var gridModel = new GridModel();
-		var gridPopulator = new GridPopulator(gridModel, 10, 10);
+		var gridPopulator = new GridPopulator(gridModel, gridWidth, gridHeight);
 		gridPresenter = new GridPresenter(gridModel, gridView);
 	}
 

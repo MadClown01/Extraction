@@ -2,8 +2,7 @@ namespace Models
 {
 	public class PlayerModel
 	{
-		private GridModel gridModel;
-
+		private bool isFlying;
 		public PlayerModel()
 		{
 		}

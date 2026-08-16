@@ -594,6 +594,8 @@ MonoBehaviour:
   gridWidth: 20
   gridHeight: 30
   gridView: {fileID: 701952454}
+  playerCollision: {fileID: 128322468}
+  playerMovement: {fileID: 128322467}
 --- !u!4 &603371241
 Transform:
   m_ObjectHideFlags: 0

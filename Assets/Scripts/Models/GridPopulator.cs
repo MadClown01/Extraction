@@ -22,7 +22,8 @@ namespace Models
 					{
 						tileType = TileTypeEnum.Rock;
 					}
-					TileModel block = new TileModel(x, y, tileType);
+					var gridPosition = new GridPosition(x, y);
+					TileModel block = new TileModel(gridPosition, tileType);
 					blocks[x, y] = block;
 				}
 			}

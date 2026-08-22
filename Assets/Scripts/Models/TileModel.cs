@@ -4,14 +4,12 @@ namespace Models
 {
 	public class TileModel
 	{
-		public int X { get; private set; }
-		public int Y { get; private set; }
-		public TileTypeEnum Type { get; private set; }
+		public GridPosition GridPosition { get; }
+		public TileTypeEnum Type { get; }
 
-		public TileModel(int x, int y, TileTypeEnum type)
+		public TileModel(GridPosition gridPosition, TileTypeEnum type)
 		{
-			X = x;
-			Y = y;
+			GridPosition = gridPosition;
 			Type = type;
 		}
 

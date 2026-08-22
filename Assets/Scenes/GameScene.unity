@@ -229,6 +229,7 @@ GameObject:
   - component: {fileID: 128322465}
   - component: {fileID: 128322467}
   - component: {fileID: 128322468}
+  - component: {fileID: 128322469}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -411,6 +412,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2a5bc7d100ddc94980d28147027ab0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Views.PlayerCollision
+--- !u!114 &128322469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128322462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc3421d2409a50349a1355024e385f54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Views.PlayerView
+  spriteRenderer: {fileID: 128322464}
+  flyingSprite: {fileID: 6752875430680158849, guid: 3fc052e1e80992a4bb1c4f4af77a7b27, type: 3}
+  landedSprite: {fileID: -8186332743512841385, guid: b2d208954175c174aab868d7cd2c1b22, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -594,6 +610,7 @@ MonoBehaviour:
   gridWidth: 20
   gridHeight: 30
   gridView: {fileID: 701952454}
+  playerView: {fileID: 128322469}
   playerCollision: {fileID: 128322468}
   playerMovement: {fileID: 128322467}
 --- !u!4 &603371241

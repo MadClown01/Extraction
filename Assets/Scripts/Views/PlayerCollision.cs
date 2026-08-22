@@ -8,7 +8,7 @@ namespace Views
 	{
 		private List<TileView> touchingTiles = new List<TileView>();
 
-		private void OnCollisionStay2D(Collision2D collision)
+		private void OnCollisionEnter2D(Collision2D collision)
 		{
 			TileView tile = collision.gameObject.GetComponent<TileView>();
 

@@ -10,6 +10,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	// Views
 	[SerializeField] private GridView gridView;
+	[SerializeField] private PlayerView playerView;
 	[SerializeField] private PlayerCollision playerCollision;
 	[SerializeField] private PlayerMovement playerMovement;
 
@@ -23,7 +24,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 		var gridPresenter = new GridPresenter(gridModel, gridView);
 
 		var playerModel = new PlayerModel();
-		var playerPresenter = new PlayerPresenter(playerModel, playerCollision, playerMovement);
+		var playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, playerMovement);
 
 		gamestateModel = new GamestateModel();
 	}

@@ -7,10 +7,13 @@ namespace Presenters
 	{
 		public PlayerPresenter(
 			PlayerModel playerModel,
+			PlayerView playerView,
 			PlayerCollision playerCollision,
 			PlayerMovement playerMovement)
 		{
-			
+			playerModel.UpdateFlying += playerView.SetFlying;
+
+			playerModel.SetFlying(true);
 		}
 	}
 }

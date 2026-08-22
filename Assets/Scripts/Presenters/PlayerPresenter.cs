@@ -13,7 +13,7 @@ namespace Presenters
 		{
 			playerModel.UpdateFlying += playerView.SetFlying;
 
-			playerModel.SetFlying(true);
+			playerModel.SetFlying(false);
 		}
 	}
 }

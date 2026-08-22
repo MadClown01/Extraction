@@ -31,6 +31,11 @@ namespace Presenters
 		{
 			return new Vector2(x, 0 - y);
 		}
+
+		public GridPosition WorldToGrid(int x, int y)
+		{
+			return new GridPosition(x, 0 - y);
+		}
 	}
 }
 

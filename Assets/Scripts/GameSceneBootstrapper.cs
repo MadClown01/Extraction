@@ -24,7 +24,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 		var gridPresenter = new GridPresenter(gridModel, gridView);
 
 		var playerModel = new PlayerModel();
-		var playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, playerMovement);
+		var playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, gridPresenter);
 
 		gamestateModel = new GamestateModel();
 	}

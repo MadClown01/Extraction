@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Domain;
 using Models;
 using UnityEngine;
@@ -7,6 +8,8 @@ namespace Presenters
 {
 	public class GridPresenter : AbstractPresenter<GridModel, GridView>
 	{
+		private readonly Dictionary<TileView, TileModel> tileModelsByView = new Dictionary<TileView, TileModel>();
+
 		public GridPresenter(GridModel model, GridView view) : base(model, view)
 		{
 			// build tile views based on model
@@ -19,12 +22,14 @@ namespace Presenters
 					_ => view.TilePrefabAir
 				};
 
-				TileView.Instantiate(
-					prefab,
-					GridToWorld(tileModel.GridPosition),
-					Quaternion.identity
-				);
+				var tileView = view.SpawnTile(prefab, GridToWorld(tileModel.GridPosition));
+				tileModelsByView.Add(tileView, tileModel);
 			}
+		}
+
+		public bool TryGetTileModel(TileView tileView, out TileModel tileModel)
+		{
+			return tileModelsByView.TryGetValue(tileView, out tileModel);
 		}
 
 		public Vector2 GridToWorld(GridPosition gridPosition)

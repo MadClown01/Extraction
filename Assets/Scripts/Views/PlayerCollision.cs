@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 namespace Views
@@ -6,26 +6,22 @@ namespace Views
 	[RequireComponent(typeof(Rigidbody2D))]
 	public class PlayerCollision : MonoBehaviour
 	{
-		private List<TileView> touchingTiles = new List<TileView>();
+		public event Action<TileView> OnCollisionEnter;
+		public event Action<TileView> OnCollisionExit;
 
 		private void OnCollisionEnter2D(Collision2D collision)
 		{
-			TileView tile = collision.gameObject.GetComponent<TileView>();
-
-			if (tile != null && !touchingTiles.Contains(tile))
+			if (collision.gameObject.TryGetComponent<TileView>(out var tile))
 			{
-				touchingTiles.Add(tile);
+				OnCollisionEnter?.Invoke(tile);
 			}
 		}
 
 		private void OnCollisionExit2D(Collision2D collision)
 		{
-			TileView tile = collision.gameObject.GetComponent<TileView>();
-
-			if (tile != null)
+			if (collision.gameObject.TryGetComponent<TileView>(out var tile))
 			{
-				touchingTiles.Remove(tile);
-				Destroy(tile.gameObject);
+				OnCollisionExit?.Invoke(tile);
 			}
 		}
 	}

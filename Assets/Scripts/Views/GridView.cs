@@ -8,12 +8,9 @@ namespace Views
 		public GameObject TilePrefabRock;
 		public GameObject TilePrefabOre;
 
-		public void Render(TileView[,] blocks)
+		public TileView SpawnTile(GameObject prefab, Vector2 position)
 		{
-			foreach (TileView block in blocks)
-			{
-
-			}
+			return Instantiate(prefab, position, Quaternion.identity).GetComponent<TileView>();
 		}
 	}
 }

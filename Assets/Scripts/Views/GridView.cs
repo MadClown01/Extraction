@@ -12,5 +12,11 @@ namespace Views
 		{
 			return Instantiate(prefab, position, Quaternion.identity).GetComponent<TileView>();
 		}
+
+		public void RemoveTile(TileView tile)
+		{
+			tile.gameObject.SetActive(false);
+			Destroy(tile.gameObject);
+		}
 	}
 }

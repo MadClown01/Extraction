@@ -1,4 +1,5 @@
 using Models;
+using UnityEngine;
 using Views;
 
 namespace Presenters
@@ -7,37 +8,36 @@ namespace Presenters
 	{
 		private readonly PlayerModel playerModel;
 		private readonly GridPresenter gridPresenter;
+		private readonly PlayerCollision playerCollision;
 
 		public PlayerPresenter(
 			PlayerModel playerModel,
 			PlayerView playerView,
 			PlayerCollision playerCollision,
+			PlayerMovement playerMovement,
 			GridPresenter gridPresenter)
 		{
 			this.playerModel = playerModel;
 			this.gridPresenter = gridPresenter;
+			this.playerCollision = playerCollision;
 
 			playerModel.UpdateFlying += playerView.SetFlying;
-			playerCollision.OnCollisionEnter += HandleTileEnter;
-			playerCollision.OnCollisionExit += HandleTileExit;
-
-			playerModel.SetFlying(false);
+			playerMovement.PhysicsStep += HandlePhysicsStep;
+			playerModel.SetFlying(true);
 		}
 
-		private void HandleTileEnter(TileView tileView)
+		private void HandlePhysicsStep(Vector2 input, float deltaTime)
 		{
-			if (gridPresenter.TryGetTileModel(tileView, out var tileModel))
-			{
-				playerModel.HandleOnCollisionEnter(tileModel);
-			}
-		}
+			var tileView = playerCollision.FindDrillTarget(input, out var isGrounded);
+			bool isFlying = !isGrounded || input.y > 0f;
+			playerModel.SetFlying(isFlying);
+			if (isFlying || tileView == null || !gridPresenter.TryGetTileModel(tileView, out var tileModel))
+				return;
 
-		private void HandleTileExit(TileView tileView)
-		{
-			if (gridPresenter.TryGetTileModel(tileView, out var tileModel))
-			{
-				playerModel.HandleOnCollisionExit(tileModel);
-			}
+			if (playerModel.Drill(tileModel, deltaTime))
+				gridPresenter.RemoveTile(tileView);
+			else
+				tileView.SetDrillProgress(tileModel.DrillProgress);
 		}
 	}
 }

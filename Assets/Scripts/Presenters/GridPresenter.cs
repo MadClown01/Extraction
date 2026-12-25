@@ -15,6 +15,9 @@ namespace Presenters
 			// build tile views based on model
 			foreach (var tileModel in model.Blocks)
 			{
+				if (tileModel == null)
+					continue;
+
 				var prefab = (tileModel.Type) switch
 				{
 					TileTypeEnum.Rock => view.TilePrefabRock,
@@ -30,6 +33,15 @@ namespace Presenters
 		public bool TryGetTileModel(TileView tileView, out TileModel tileModel)
 		{
 			return tileModelsByView.TryGetValue(tileView, out tileModel);
+		}
+
+		public void RemoveTile(TileView tileView)
+		{
+			if (!tileModelsByView.Remove(tileView, out var tileModel))
+				return;
+
+			Model.ClearTile(tileModel);
+			View.RemoveTile(tileView);
 		}
 
 		public Vector2 GridToWorld(GridPosition gridPosition)

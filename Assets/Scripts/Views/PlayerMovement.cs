@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,21 +12,25 @@ namespace Views
 
 		[SerializeField] private Rigidbody2D rb;
 		private Vector2 input;
+		public event Action<Vector2, float> PhysicsStep;
 
 		private void Update()
 		{
 			input = Vector2.zero;
+			var keyboard = Keyboard.current;
+			if (keyboard == null)
+				return;
 
-			if (Keyboard.current.aKey.isPressed)
+			if (keyboard.aKey.isPressed)
 				input.x -= 1;
 
-			if (Keyboard.current.dKey.isPressed)
+			if (keyboard.dKey.isPressed)
 				input.x += 1;
 
-			if (Keyboard.current.wKey.isPressed)
+			if (keyboard.wKey.isPressed)
 				input.y += 1;
 
-			if (Keyboard.current.sKey.isPressed)
+			if (keyboard.sKey.isPressed)
 				input.y -= 1;
 		}
 
@@ -38,6 +43,7 @@ namespace Views
 				rb.linearVelocity,
 				maxSpeed
 			);
+			PhysicsStep?.Invoke(input, Time.fixedDeltaTime);
 		}
 	}
 }

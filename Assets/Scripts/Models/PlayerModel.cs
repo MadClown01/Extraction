@@ -1,34 +1,24 @@
 using System;
-using System.Collections.Generic;
 
 namespace Models
 {
 	public class PlayerModel
 	{
 		public event Action<bool> UpdateFlying;
-		private readonly List<TileModel> touchingTiles = new List<TileModel>();
-		private bool isFlying = true;
+		private bool isFlying;
 
 		public void SetFlying(bool isFlying)
 		{
+			if (this.isFlying == isFlying)
+				return;
+
 			this.isFlying = isFlying;
 			UpdateFlying?.Invoke(isFlying);
 		}
 
-		public void HandleOnCollisionEnter(TileModel tileModel)
+		public bool Drill(TileModel tile, float deltaTime)
 		{
-			if (tileModel != null && !touchingTiles.Contains(tileModel))
-			{
-				touchingTiles.Add(tileModel);
-			}
-		}
-
-		public void HandleOnCollisionExit(TileModel tileModel)
-		{
-			if (tileModel != null)
-			{
-				touchingTiles.Remove(tileModel);
-			}
+			return !isFlying && tile.Mine(deltaTime);
 		}
 	}
 }

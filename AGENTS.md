@@ -7,6 +7,7 @@ Unity 6 project. Start at `GameSceneBootstrapper.Awake()` in `Assets/Scripts/`.
 - Preserve Unity `.meta` files, serialized references, and prefab links.
 - After gameplay changes, check compilation and test affected behavior in Play Mode.
 - Regularly suggest improvements to existing documentation as you work.
+- Follow [DOCS.md](DOCS.md).
 - Keep [GAME_DESIGN.md](GAME_DESIGN.md) current with design decisions and [BACKLOG.md](BACKLOG.md) current with planned and completed work.
 
 ## Working practices

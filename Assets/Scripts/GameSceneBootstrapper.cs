@@ -60,6 +60,8 @@ public class GameSceneBootstrapper : MonoBehaviour
 		playerModel = new PlayerModel(gamestateModel.DrillSpeed);
 		playerMovement.SpeedMultiplier = gamestateModel.MovementSpeed;
 		var playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, playerMovement, gridPresenter);
+		// Read drill contacts first, then rebuild changed terrain before the next physics simulation.
+		playerMovement.PhysicsStep += (_, _) => UpdateTerrain();
 
 		int healthBonus = gamestateModel.ShipHealthBonus;
 		int maxHealth = Mathf.Clamp(shipMaxHealth, 1, int.MaxValue - healthBonus) + healthBonus;
@@ -100,16 +102,11 @@ public class GameSceneBootstrapper : MonoBehaviour
 			EndRun(extracted: true);
 	}
 
-	private void FixedUpdate()
-	{
-		if (!runEnded)
-			UpdateTerrain();
-	}
-
 	private void UpdateTerrain()
 	{
 		Vector2 playerPosition = playerMovement.Position;
 		gridPresenter.UpdateLoadedChunks(cameraFollow.GetViewport(playerPosition), playerPosition);
+		gridView.RefreshTerrainCollision();
 	}
 
 	private void UpdateShipHealthHud()

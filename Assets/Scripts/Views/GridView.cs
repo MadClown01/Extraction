@@ -17,9 +17,19 @@ namespace Views
 		private PhysicsMaterial2D boundaryMaterial;
 		private Sprite skySprite;
 		private Sprite rockSprite;
+		private bool terrainCollisionDirty;
+
+		public CompositeCollider2D TerrainCollider { get; private set; }
 
 		public void ConfigureWorld(Rect bounds, float surfaceY)
 		{
+			var terrain = new GameObject("Terrain Collision");
+			terrain.transform.SetParent(transform, false);
+			terrain.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+			TerrainCollider = terrain.AddComponent<CompositeCollider2D>();
+			TerrainCollider.geometryType = CompositeCollider2D.GeometryType.Outlines;
+			TerrainCollider.generationType = CompositeCollider2D.GenerationType.Manual;
+
 			const float thickness = 2f;
 			float halfThickness = thickness * 0.5f;
 			boundaryMaterial = new PhysicsMaterial2D("Mine Boundary") { friction = 0f, bounciness = 0f };
@@ -50,7 +60,9 @@ namespace Views
 					TileTypeEnum.Ore => TilePrefabOre,
 					_ => TilePrefabAir
 				};
-				tile = Instantiate(prefab, position, Quaternion.identity, transform).GetComponent<TileView>();
+				tile = Instantiate(prefab, position, Quaternion.identity, TerrainCollider.transform).GetComponent<TileView>();
+				if (tile.TryGetComponent<Collider2D>(out var collider))
+					collider.compositeOperation = Collider2D.CompositeOperation.Merge;
 			}
 			else
 			{
@@ -59,6 +71,7 @@ namespace Views
 
 			tile.SetDrillProgress(drillProgress);
 			tile.gameObject.SetActive(true);
+			terrainCollisionDirty = true;
 			return tile;
 		}
 
@@ -66,6 +79,17 @@ namespace Views
 		{
 			tile.gameObject.SetActive(false);
 			tilePools[type].Push(tile);
+			terrainCollisionDirty = true;
+		}
+
+		public void RefreshTerrainCollision()
+		{
+			if (!terrainCollisionDirty)
+				return;
+
+			Physics2D.SyncTransforms();
+			TerrainCollider.GenerateGeometry();
+			terrainCollisionDirty = false;
 		}
 
 		private void AddBoundary(string objectName, Vector2 position, Vector2 size)

@@ -17,8 +17,10 @@ Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).
 
 - [x] Select a tile from current physics contacts and movement input, track progress per tile, and clear the grid cell, view, and collider when it breaks.
 - [x] Use the existing rock and ore sprites and darken each tile as drilling progresses.
+- [x] Filter floor seam contacts from sideways drilling in both directions.
+- [x] Merge loaded tile colliders into one continuous outline to remove interior floor edges.
 - [x] Compile gameplay scripts with Unity’s project compiler arguments. The batch Editor exited during startup.
-- [ ] User Play Mode check. Drill down and sideways while grounded. Release input, break contact, or fly to check that progress pauses and resumes. Spot ore through rock, check that it takes longer to drill than rock, and fly back up through the tunnel.
+- [ ] User Play Mode check. Cross surface and tunnel seams in both directions, including at a chunk boundary. Check for smooth movement, then drill down and into a tile at ship height. Release input, break contact, or fly to check that progress pauses and resumes. Spot ore through rock, check that it takes longer to drill than rock, and fly back up through the tunnel.
 
 ## Ship HP
 

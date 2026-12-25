@@ -14,3 +14,4 @@
 
 - Tiles store a [`GridPosition`](Assets/Scripts/Domain/GridPosition.cs) with Y increasing downward. Unity world Y increases upward. [`GridPresenter`](Assets/Scripts/Presenters/GridPresenter.cs) converts between the two and binds occupied cells in loaded chunks to views rented from `GridView`.
 - `GridModel` retains mined cells and partial drill progress when chunks unload. The camera and boundary colliders use the bounds calculated by the grid presenter.
+- [`GridView`](Assets/Scripts/Views/GridView.cs) combines the loaded tile colliders into one terrain outline and rebuilds it after mining or chunk changes. Drill contacts resolve back to individual occupied cells through `GridPresenter`.

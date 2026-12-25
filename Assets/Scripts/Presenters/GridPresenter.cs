@@ -18,6 +18,7 @@ namespace Presenters
 		private RectInt activeChunks;
 
 		public Rect WorldBounds { get; }
+		public Collider2D TerrainCollider => View.TerrainCollider;
 
 		public GridPresenter(GridModel model, GridView view, float centerX, float skyHeight) : base(model, view)
 		{
@@ -64,6 +65,16 @@ namespace Presenters
 		public bool TryGetTileModel(TileView tileView, out TileModel tileModel)
 		{
 			return tileModelsByView.TryGetValue(tileView, out tileModel);
+		}
+
+		public TileView GetActiveTileAt(Vector2 position)
+		{
+			int column = Mathf.FloorToInt(position.x - WorldBounds.xMin);
+			int row = Mathf.FloorToInt(SurfaceY - position.y);
+			if (column < 0 || column >= width || row < 0 || row >= height)
+				return null;
+
+			return activeTiles[column, row];
 		}
 
 		public void RemoveTile(TileView tileView)

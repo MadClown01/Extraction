@@ -1,18 +1,23 @@
+using System;
+
 namespace Models
 {
 	public class GamestateModel
 	{
-		public int money = 0;
 		private bool wasAtShip = true;
 
-		public GamestateModel()
+		public int Balance { get; private set; }
+
+		public GamestateModel(int savedBalance)
 		{
-			money = 0;
+			Balance = Math.Max(0, savedBalance);
 		}
 
-		public void Update()
+		public int CreditExtraction(int oreHaul)
 		{
-			money += 1;
+			int payout = Math.Clamp(oreHaul, 0, int.MaxValue - Balance);
+			Balance += payout;
+			return payout;
 		}
 
 		public bool UpdateShipProximity(bool isAtShip)

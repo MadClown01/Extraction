@@ -19,4 +19,14 @@ Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).
 - [x] End the run on successful extraction.
 - [ ] User Play Mode check. Leave the ship and fly back with HP remaining. Confirm the success screen appears once and Restart starts a fresh run.
 
-Ore hauling, extraction payouts, and upgrades are later milestones.
+## Ore hauling
+
+- [x] Track ore collected during the run and show the total in the HUD.
+- [ ] User Play Mode check. Break ore and rock, confirm the ore count only rises when ore breaks, and restart to check that the haul resets.
+
+## Extraction payouts
+
+- [x] Pay out the haul on successful extraction and show the saved balance.
+- [ ] User Play Mode check. Extract with ore, restart, and confirm the balance carries over. Lose a later run while carrying ore and verify the balance stays the same.
+
+Upgrades are a later milestone.

@@ -6,6 +6,8 @@ using Views;
 
 public class GameSceneBootstrapper : MonoBehaviour
 {
+	private const string BalancePrefsKey = "Extraction.Balance";
+
 	[SerializeField] private int gridWidth = 20;
 	[SerializeField] private int gridHeight = 30;
 	[SerializeField, Min(1)] private int shipMaxHealth = 100;
@@ -20,8 +22,9 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	// Models
 	private GamestateModel gamestateModel;
+	private PlayerModel playerModel;
 	private ShipHealthModel shipHealthModel;
-	private ShipHealthHud shipHealthHud;
+	private RunHud runHud;
 
 	private void Awake()
 	{
@@ -29,12 +32,15 @@ public class GameSceneBootstrapper : MonoBehaviour
 		var gridPopulator = new GridPopulator(gridModel, gridWidth, gridHeight);
 		var gridPresenter = new GridPresenter(gridModel, gridView);
 
-		var playerModel = new PlayerModel();
+		playerModel = new PlayerModel();
 		var playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, playerMovement, gridPresenter);
 
-		gamestateModel = new GamestateModel();
+		gamestateModel = new GamestateModel(PlayerPrefs.GetInt(BalancePrefsKey));
 		shipHealthModel = new ShipHealthModel(Mathf.Max(1, shipMaxHealth));
-		shipHealthHud = new ShipHealthHud(gameObject.scene);
+		runHud = new RunHud(gameObject.scene);
+		playerModel.OreHaulChanged += runHud.SetOreHaul;
+		runHud.SetOreHaul(playerModel.OreHaul);
+		runHud.SetBalance(gamestateModel.Balance);
 		UpdateShipHealthHud();
 	}
 
@@ -49,35 +55,32 @@ public class GameSceneBootstrapper : MonoBehaviour
 			return;
 		}
 
-		if (gamestateModel is null)
-		{
-			Debug.Log("it's null");
-			return;
-		}
-
 		Vector2 offsetFromShip = playerMovement.transform.position - ship.position;
 		bool isAtShip = offsetFromShip.sqrMagnitude <= extractionRadius * extractionRadius;
 		if (gamestateModel.UpdateShipProximity(isAtShip))
-		{
 			EndRun(extracted: true);
-			return;
-		}
-
-		Debug.Log(gamestateModel.money);
-		gamestateModel.Update();
 	}
 
 	private void UpdateShipHealthHud()
 	{
-		shipHealthHud.SetHealth(shipHealthModel.CurrentHealth, shipHealthModel.MaxHealth,
+		runHud.SetHealth(shipHealthModel.CurrentHealth, shipHealthModel.MaxHealth,
 			shipHealthModel.HealthChangePerSecond);
 	}
 
 	private void EndRun(bool extracted)
 	{
-		playerMovement.gameObject.SetActive(false);
-		shipHealthHud.ShowRunResult(extracted, RestartRun);
 		enabled = false;
+		playerMovement.gameObject.SetActive(false);
+
+		int payout = extracted ? gamestateModel.CreditExtraction(playerModel.OreHaul) : 0;
+		if (payout > 0)
+		{
+			PlayerPrefs.SetInt(BalancePrefsKey, gamestateModel.Balance);
+			PlayerPrefs.Save();
+			runHud.SetBalance(gamestateModel.Balance);
+		}
+
+		runHud.ShowRunResult(extracted, payout, gamestateModel.Balance, RestartRun);
 	}
 
 	private void RestartRun()
@@ -87,6 +90,6 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	private void OnDestroy()
 	{
-		shipHealthHud?.Destroy();
+		runHud?.Destroy();
 	}
 }

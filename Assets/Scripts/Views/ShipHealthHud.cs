@@ -77,7 +77,7 @@ namespace Views
 				: new Color32(86, 220, 164, 255);
 		}
 
-		public void ShowGameOver(UnityAction restartRun)
+		public void ShowRunResult(bool extracted, UnityAction restartRun)
 		{
 			root.AddComponent<GraphicRaycaster>();
 			if (EventSystem.current == null)
@@ -86,11 +86,13 @@ namespace Views
 				root.AddComponent<InputSystemUIInputModule>();
 			}
 
-			var screen = CreateImage("Game Over Screen", root.transform, new Color32(17, 24, 31, 255));
+			var screen = CreateImage("Run Result Screen", root.transform, new Color32(17, 24, 31, 255));
 			SetBounds(screen.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
-			var message = CreateCenteredText("Game Over Message", screen.transform,
-				"<size=42><b>Game Over</b></size>\nShip destroyed", 22, readout.color);
+			string result = extracted
+				? "<size=42><b>Extraction Successful</b></size>\nYou made it back to the ship"
+				: "<size=42><b>Game Over</b></size>\nShip destroyed";
+			var message = CreateCenteredText("Run Result Message", screen.transform, result, 22, readout.color);
 			SetBounds(message.rectTransform, Vector2.zero, Vector2.one,
 				new Vector2(16, 80), new Vector2(-16, -16));
 

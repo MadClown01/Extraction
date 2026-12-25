@@ -16,6 +16,7 @@ Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).
 - [x] Add Restart to the game-over screen.
 - [ ] User Play Mode check. Move the camera to check that the HUD stays pinned, verify the initial drain and later increase, and check that game over stops movement and drilling.
 - [ ] User Play Mode check. Restart twice and verify that the player respawns, the dig site resets, and the ship starts at full HP each time.
-- [ ] End the run on successful extraction.
+- [x] End the run on successful extraction.
+- [ ] User Play Mode check. Leave the ship and fly back with HP remaining. Confirm the success screen appears once and Restart starts a fresh run.
 
 Ore hauling, extraction payouts, and upgrades are later milestones.

@@ -609,10 +609,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameSceneBootstrapper
   gridWidth: 20
   gridHeight: 30
+  extractionRadius: 1.25
   gridView: {fileID: 701952454}
   playerView: {fileID: 128322469}
   playerCollision: {fileID: 128322468}
   playerMovement: {fileID: 128322467}
+  ship: {fileID: 1897182566}
 --- !u!4 &603371241
 Transform:
   m_ObjectHideFlags: 0

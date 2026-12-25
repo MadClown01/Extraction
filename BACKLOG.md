@@ -1,5 +1,9 @@
 # Backlog
 
+## Code maintenance
+
+- [x] Simplify session progress, active tile lookup, and physics step coordination.
+
 ## Performance
 
 - [x] Enable Rigidbody2D interpolation on the player to smooth camera scrolling.

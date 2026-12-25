@@ -173,7 +173,6 @@ namespace Views
 				var widgets = techButtons[node.Upgrade];
 				bool owned = progress.HasTech(node.Upgrade);
 				bool unlocked = progress.HasTech(node.Prerequisites);
-				bool affordable = progress.Balance >= node.Cost;
 				string status = owned ? "Owned" : unlocked ? $"{node.Cost} money" : $"{node.Cost} money · Locked";
 				string title = GetBranchName(node.Branch);
 				if (node.Upgrade != TechUpgrade.Ultimate)
@@ -190,7 +189,7 @@ namespace Views
 				};
 				widgets.Label.text = $"<b>{title}</b>\n<size=15>{benefit}\n{status}</size>";
 				widgets.Label.color = unlocked ? readout.color : new Color32(163, 180, 193, 255);
-				widgets.Button.interactable = unlocked && affordable && !owned;
+				widgets.Button.interactable = progress.CanBuyTech(node);
 				widgets.Button.image.color = Color.Lerp(new Color32(35, 44, 54, 255), GetBranchColor(node.Branch),
 					owned ? 0.55f : unlocked ? 0.23f : 0.06f);
 			}

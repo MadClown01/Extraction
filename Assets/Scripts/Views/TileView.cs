@@ -1,3 +1,4 @@
+using Domain;
 using UnityEngine;
 
 namespace Views
@@ -7,19 +8,18 @@ namespace Views
 		private SpriteRenderer spriteRenderer;
 		private Color baseColor;
 
-		public int X { get; private set; }
-		public int Y { get; private set; }
-		
-		public TileView(int x, int y)
-		{
-			X = x;	
-			Y = y;
-		}
+		public GridPosition Cell { get; private set; }
 
 		private void Awake()
 		{
 			spriteRenderer = GetComponent<SpriteRenderer>();
 			baseColor = spriteRenderer.color;
+		}
+
+		public void Bind(GridPosition cell, float progress)
+		{
+			Cell = cell;
+			SetDrillProgress(progress);
 		}
 
 		public void SetDrillProgress(float progress)

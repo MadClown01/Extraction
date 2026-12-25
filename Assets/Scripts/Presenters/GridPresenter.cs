@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using Domain;
 using Models;
 using UnityEngine;
 using Views;
@@ -11,7 +11,6 @@ namespace Presenters
 		private const int ChunkSize = 8;
 		private const float LoadBuffer = 4f;
 
-		private readonly Dictionary<TileView, TileModel> tileModelsByView = new Dictionary<TileView, TileModel>();
 		private readonly TileView[,] activeTiles;
 		private readonly int width;
 		private readonly int height;
@@ -62,9 +61,10 @@ namespace Presenters
 			activeChunks = nextChunks;
 		}
 
-		public bool TryGetTileModel(TileView tileView, out TileModel tileModel)
+		public TileModel GetTileModel(TileView tileView)
 		{
-			return tileModelsByView.TryGetValue(tileView, out tileModel);
+			var cell = tileView.Cell;
+			return Model.Blocks[cell.X, cell.Y];
 		}
 
 		public TileView GetActiveTileAt(Vector2 position)
@@ -79,11 +79,9 @@ namespace Presenters
 
 		public void RemoveTile(TileView tileView)
 		{
-			if (!tileModelsByView.TryGetValue(tileView, out var tileModel))
-				return;
-
-			Model.ClearTile(tileModel);
-			ReleaseTile(tileView, tileModel);
+			var cell = tileView.Cell;
+			ReleaseTile(tileView);
+			Model.Blocks[cell.X, cell.Y] = null;
 		}
 
 		private void LoadChunk(Vector2Int chunk)
@@ -95,9 +93,8 @@ namespace Presenters
 					continue;
 
 				var position = new Vector2(WorldBounds.xMin + cell.x + 0.5f, -cell.y);
-				var tileView = View.SpawnTile(tileModel.Type, position, tileModel.DrillProgress);
-				activeTiles[cell.x, cell.y] = tileView;
-				tileModelsByView.Add(tileView, tileModel);
+				activeTiles[cell.x, cell.y] = View.SpawnTile(tileModel.Type, new GridPosition(cell.x, cell.y),
+					position, tileModel.DrillProgress);
 			}
 		}
 
@@ -107,7 +104,7 @@ namespace Presenters
 			{
 				var tileView = activeTiles[cell.x, cell.y];
 				if (tileView != null)
-					ReleaseTile(tileView, tileModelsByView[tileView]);
+					ReleaseTile(tileView);
 			}
 		}
 
@@ -118,12 +115,11 @@ namespace Presenters
 			return new RectInt(x, y, Mathf.Min(ChunkSize, width - x), Mathf.Min(ChunkSize, height - y));
 		}
 
-		private void ReleaseTile(TileView tileView, TileModel tileModel)
+		private void ReleaseTile(TileView tileView)
 		{
-			var cell = tileModel.GridPosition;
+			var cell = tileView.Cell;
 			activeTiles[cell.X, cell.Y] = null;
-			tileModelsByView.Remove(tileView);
-			View.ReleaseTile(tileModel.Type, tileView);
+			View.ReleaseTile(Model.Blocks[cell.X, cell.Y].Type, tileView);
 		}
 	}
 }

@@ -1,35 +1,25 @@
-using Domain; 
+using System;
+using Domain;
 
 namespace Models
 {
-	public class GridPopulator
+	public static class GridPopulator
 	{
-		public GridPopulator(GridModel gridModel, int width, int height)
+		public static TileModel[,] CreateTiles(int width, int height)
 		{
 			TileModel[,] blocks = new TileModel[width, height];
-			var random = new System.Random();
+			var random = new Random();
 
 			for (int x = 0; x < width; x++)
 			{
 				for (int y = 0; y < height; y++)
 				{
-					var rng = random.Next(0, 100);
-					TileTypeEnum tileType;
-					if (rng < 10)
-					{
-						tileType = TileTypeEnum.Ore;
-					}
-					else
-					{
-						tileType = TileTypeEnum.Rock;
-					}
-					var gridPosition = new GridPosition(x, y);
-					TileModel block = new TileModel(gridPosition, tileType);
-					blocks[x, y] = block;
+					var type = random.Next(100) < 10 ? TileTypeEnum.Ore : TileTypeEnum.Rock;
+					blocks[x, y] = new TileModel(type);
 				}
 			}
 
-			gridModel.Blocks = blocks;
+			return blocks;
 		}
 	}
 }

@@ -2,12 +2,11 @@ namespace Models
 {
 	public class GridModel
 	{
-		public TileModel[,] Blocks { get; set; }
+		public TileModel[,] Blocks { get; }
 
-		public void ClearTile(TileModel tile)
+		public GridModel(int width, int height)
 		{
-			var position = tile.GridPosition;
-			Blocks[position.X, position.Y] = null;
+			Blocks = GridPopulator.CreateTiles(width, height);
 		}
 	}
 }

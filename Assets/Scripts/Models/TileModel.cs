@@ -5,15 +5,13 @@ namespace Models
 {
 	public class TileModel
 	{
-		public GridPosition GridPosition { get; }
 		public TileTypeEnum Type { get; }
 		private readonly float drillTime;
 		private float remainingDrillTime;
 		public float DrillProgress => drillTime > 0f ? 1f - remainingDrillTime / drillTime : 0f;
 
-		public TileModel(GridPosition gridPosition, TileTypeEnum type)
+		public TileModel(TileTypeEnum type)
 		{
-			GridPosition = gridPosition;
 			Type = type;
 			drillTime = type switch
 			{

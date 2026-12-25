@@ -9,7 +9,7 @@ using Views;
 public class GameSceneBootstrapper : MonoBehaviour
 {
 	private const int MoneyCheatAmount = 100;
-	private static (int Balance, TechUpgrade OwnedTech) sessionProgress;
+	private static GamestateModel gamestateModel = new();
 
 	[SerializeField, Min(2)] private int gridWidth = 96;
 	[SerializeField, Min(1)] private int gridHeight = 160;
@@ -25,23 +25,22 @@ public class GameSceneBootstrapper : MonoBehaviour
 	[SerializeField] private PlayerMovement playerMovement;
 	[SerializeField] private Transform ship;
 
-	// Models
-	private GamestateModel gamestateModel;
 	private GridPresenter gridPresenter;
+	private PlayerPresenter playerPresenter;
 	private PlayerModel playerModel;
 	private ShipHealthModel shipHealthModel;
 	private RunHud runHud;
 	private bool runEnded;
+	private bool hasLeftShip;
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 	private static void ResetSessionProgress()
 	{
-		sessionProgress = (0, TechUpgrade.None);
+		gamestateModel = new GamestateModel();
 	}
 
 	private void Awake()
 	{
-		gamestateModel = new GamestateModel(sessionProgress.Balance, sessionProgress.OwnedTech);
 		runHud = new RunHud(gameObject.scene);
 		if (gamestateModel.HasWon)
 		{
@@ -50,8 +49,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 			return;
 		}
 
-		var gridModel = new GridModel();
-		new GridPopulator(gridModel, Mathf.Max(2, gridWidth), Mathf.Max(1, gridHeight));
+		var gridModel = new GridModel(Mathf.Max(2, gridWidth), Mathf.Max(1, gridHeight));
 		gridPresenter = new GridPresenter(gridModel, gridView, ship.position.x, Mathf.Max(5f, skyHeight));
 		gridView.ConfigureWorld(gridPresenter.WorldBounds, GridPresenter.SurfaceY);
 		cameraFollow.Configure(gridPresenter.WorldBounds);
@@ -59,9 +57,8 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 		playerModel = new PlayerModel(gamestateModel.DrillSpeed);
 		playerMovement.SpeedMultiplier = gamestateModel.MovementSpeed;
-		var playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, playerMovement, gridPresenter);
-		// Read drill contacts first, then rebuild changed terrain before the next physics simulation.
-		playerMovement.PhysicsStep += (_, _) => UpdateTerrain();
+		playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, gridPresenter);
+		playerMovement.PhysicsStep += HandlePhysicsStep;
 
 		int healthBonus = gamestateModel.ShipHealthBonus;
 		int maxHealth = Mathf.Clamp(shipMaxHealth, 1, int.MaxValue - healthBonus) + healthBonus;
@@ -77,7 +74,6 @@ public class GameSceneBootstrapper : MonoBehaviour
 		if (Keyboard.current?.digit1Key.wasPressedThisFrame == true)
 		{
 			gamestateModel.CreditMoney(MoneyCheatAmount);
-			UpdateSessionProgress();
 			if (runEnded)
 				runHud.UpdateTechTree(gamestateModel);
 			else
@@ -98,8 +94,17 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 		Vector2 offsetFromShip = playerMovement.transform.position - ship.position;
 		bool isAtShip = offsetFromShip.sqrMagnitude <= extractionRadius * extractionRadius;
-		if (gamestateModel.UpdateShipProximity(isAtShip))
+		if (!isAtShip)
+			hasLeftShip = true;
+		else if (hasLeftShip)
 			EndRun(extracted: true);
+	}
+
+	private void HandlePhysicsStep(Vector2 input, float deltaTime)
+	{
+		// Use current contacts before changing the terrain collider.
+		playerPresenter.HandlePhysicsStep(input, deltaTime);
+		UpdateTerrain();
 	}
 
 	private void UpdateTerrain()
@@ -120,9 +125,6 @@ public class GameSceneBootstrapper : MonoBehaviour
 		StopRun();
 
 		int payout = extracted ? gamestateModel.CreditMoney(playerModel.OreHaul) : 0;
-		if (payout > 0)
-			UpdateSessionProgress();
-
 		runHud.ShowRunResult(extracted, payout, RestartRun, BuyTech);
 		runHud.UpdateTechTree(gamestateModel);
 	}
@@ -138,7 +140,6 @@ public class GameSceneBootstrapper : MonoBehaviour
 		if (!gamestateModel.TryBuyTech(upgrade))
 			return;
 
-		UpdateSessionProgress();
 		if (gamestateModel.HasWon)
 			ShowVictory();
 		else
@@ -149,11 +150,6 @@ public class GameSceneBootstrapper : MonoBehaviour
 	{
 		enabled = false;
 		runHud.ShowVictory(gamestateModel.Balance, StartNewGame);
-	}
-
-	private void UpdateSessionProgress()
-	{
-		sessionProgress = (gamestateModel.Balance, gamestateModel.OwnedTech);
 	}
 
 	private void RestartRun()
@@ -170,6 +166,8 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	private void OnDestroy()
 	{
+		if (playerMovement != null)
+			playerMovement.PhysicsStep -= HandlePhysicsStep;
 		runHud?.Destroy();
 	}
 }

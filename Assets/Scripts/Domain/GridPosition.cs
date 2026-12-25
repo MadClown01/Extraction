@@ -1,6 +1,6 @@
 ﻿namespace Domain
 {
-	public struct GridPosition
+	public readonly struct GridPosition
 	{
 		public int X { get; }
 		public int Y { get; }

@@ -44,7 +44,7 @@ namespace Views
 			rockSprite = FitBackground(rockBackground, Rect.MinMaxRect(bounds.xMin, bounds.yMin, bounds.xMax, surfaceY));
 		}
 
-		public TileView SpawnTile(TileTypeEnum type, Vector2 position, float drillProgress)
+		public TileView SpawnTile(TileTypeEnum type, GridPosition cell, Vector2 position, float drillProgress)
 		{
 			if (!tilePools.TryGetValue(type, out var pool))
 			{
@@ -69,7 +69,7 @@ namespace Views
 				tile.transform.position = position;
 			}
 
-			tile.SetDrillProgress(drillProgress);
+			tile.Bind(cell, drillProgress);
 			tile.gameObject.SetActive(true);
 			terrainCollisionDirty = true;
 			return tile;

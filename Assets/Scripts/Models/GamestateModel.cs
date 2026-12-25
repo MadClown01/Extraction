@@ -5,20 +5,13 @@ namespace Models
 {
 	public class GamestateModel
 	{
-		private bool wasAtShip = true;
+		private TechUpgrade ownedTech;
 
 		public int Balance { get; private set; }
-		public TechUpgrade OwnedTech { get; private set; }
 		public bool HasWon => HasTech(TechUpgrade.Ultimate);
 		public float DrillSpeed => 1f + GetTechBonus(TechBranch.Drill) / 100f;
 		public float MovementSpeed => 1f + GetTechBonus(TechBranch.Movement) / 100f;
 		public int ShipHealthBonus => GetTechBonus(TechBranch.Ship);
-
-		public GamestateModel(int balance, TechUpgrade ownedTech = TechUpgrade.None)
-		{
-			Balance = Math.Max(0, balance);
-			OwnedTech = ownedTech;
-		}
 
 		public int CreditMoney(int amount)
 		{
@@ -29,18 +22,23 @@ namespace Models
 
 		public bool HasTech(TechUpgrade upgrade)
 		{
-			return (OwnedTech & upgrade) == upgrade;
+			return (ownedTech & upgrade) == upgrade;
+		}
+
+		public bool CanBuyTech(TechNode node)
+		{
+			return !HasTech(node.Upgrade) && HasTech(node.Prerequisites) && Balance >= node.Cost;
 		}
 
 		public bool TryBuyTech(TechUpgrade upgrade)
 		{
 			foreach (var node in TechTree.Nodes)
 			{
-				if (node.Upgrade != upgrade || HasTech(upgrade) || !HasTech(node.Prerequisites) || Balance < node.Cost)
+				if (node.Upgrade != upgrade || !CanBuyTech(node))
 					continue;
 
 				Balance -= node.Cost;
-				OwnedTech |= upgrade;
+				ownedTech |= upgrade;
 				return true;
 			}
 
@@ -57,13 +55,6 @@ namespace Models
 			}
 
 			return bonus;
-		}
-
-		public bool UpdateShipProximity(bool isAtShip)
-		{
-			bool returnedToShip = isAtShip && !wasAtShip;
-			wasAtShip = isAtShip;
-			return returnedToShip;
 		}
 	}
 }

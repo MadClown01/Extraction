@@ -10,9 +10,9 @@ namespace Views
 		[SerializeField] private Sprite landedSprite;
 		public void SetFlying(bool isFlying)
 		{
-			spriteRenderer.sprite = isFlying
-				? flyingSprite
-				: landedSprite;
+			var sprite = isFlying ? flyingSprite : landedSprite;
+			if (spriteRenderer.sprite != sprite)
+				spriteRenderer.sprite = sprite;
 		}
 	}
 }

@@ -1,5 +1,10 @@
 # Backlog
 
+## Performance
+
+- [x] Enable Rigidbody2D interpolation on the player to smooth camera scrolling.
+- [ ] Compare idle, flight, and restart frame times in Unity. Check scrolling after enabling interpolation and use CPU/GPU timings to identify remaining frame costs.
+
 ## Next milestone — Mining proof of concept
 
 Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).

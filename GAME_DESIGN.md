@@ -1,8 +1,18 @@
 # Extraction
 
-The player moves through a grid of air, rock, and ore tiles.
+The player leaves their ship to mine and returns to it to extract.
+
+- While grounded, the player mines rock and ore by moving into tiles from above or from the side. Harder tiles take longer to drill, and partial drilling progress persists when the player breaks contact.
+- Ore is visible through intervening rock within the camera view. The tile type reveals the mineral and its hardness. Breaking an ore tile adds it directly to the haul. The proof of concept has no carry limit.
+- The player flies back up through the tunnels to reach the ship. Flight is unlimited, and ship HP limits time underground.
+- More valuable minerals lie deeper underground. The player has a short window to mine before the first enemy wave. Enemies target only the ship. For the proof of concept, the waves are represented by ship HP dropping faster as the run goes on.
+- Ship HP is always visible. Reaching the ship before it is destroyed immediately ends the run in a successful extraction. If the ship is destroyed first, the player dies and the game ends.
+- A successful extraction adds the value of the haul to a money pool that carries across runs. Higher-value hauls speed up progression.
+- Between runs, the player can spend money on upgrades that increase drilling speed or maximum ship HP. Buying the ultimate upgrade at a fixed price wins the game.
+- Each run starts at a fresh dig site with the ship at full HP.
+- In the proof of concept, repeated shallow runs can earn enough to win. Diving deeper earns money faster.
 
 ## Open questions
 
-- How does the player mine ore?
-- What counts as a successful extraction?
+- How long should a safe shallow run and a risky deep run take with starting gear?
+- How much more should a deep haul earn compared with a shallow haul?

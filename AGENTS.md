@@ -1,9 +1,7 @@
 # Extraction
 
-Unity 6 project. Start at `GameSceneBootstrapper.Awake()` in `Assets/Scripts/`.
+Unity 6 project. See [ARCHITECTURE.md](ARCHITECTURE.md) for the code structure.
 
-- Keep gameplay state and rules in models, Unity interactions in views, and coordination in presenters.
-- Grid Y increases downward. World Y increases upward.
 - Preserve Unity `.meta` files, serialized references, and prefab links.
 - After gameplay changes, check compilation and test affected behavior in Play Mode.
 - Regularly suggest improvements to existing documentation as you work.

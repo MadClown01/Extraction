@@ -7,6 +7,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 {
 	[SerializeField] private int gridWidth = 20;
 	[SerializeField] private int gridHeight = 30;
+	[SerializeField, Min(1)] private int shipMaxHealth = 100;
 
 	// Views
 	[SerializeField] private GridView gridView;
@@ -16,6 +17,8 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	// Models
 	private GamestateModel gamestateModel;
+	private ShipHealthModel shipHealthModel;
+	private ShipHealthHud shipHealthHud;
 
 	private void Awake()
 	{
@@ -27,10 +30,16 @@ public class GameSceneBootstrapper : MonoBehaviour
 		var playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, playerMovement, gridPresenter);
 
 		gamestateModel = new GamestateModel();
+		shipHealthModel = new ShipHealthModel(Mathf.Max(1, shipMaxHealth));
+		shipHealthHud = new ShipHealthHud(gameObject.scene);
+		UpdateShipHealthHud();
 	}
 
 	private void Update()
 	{
+		if (shipHealthModel.AdvanceTime(Time.deltaTime))
+			UpdateShipHealthHud();
+
 		if (gamestateModel is null)
 		{
 			Debug.Log("it's null");
@@ -40,5 +49,16 @@ public class GameSceneBootstrapper : MonoBehaviour
 			Debug.Log(gamestateModel.money);
 			gamestateModel.Update();
 		}
+	}
+
+	private void UpdateShipHealthHud()
+	{
+		shipHealthHud.SetHealth(shipHealthModel.CurrentHealth, shipHealthModel.MaxHealth,
+			shipHealthModel.HealthChangePerSecond);
+	}
+
+	private void OnDestroy()
+	{
+		shipHealthHud?.Destroy();
 	}
 }

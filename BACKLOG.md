@@ -9,4 +9,10 @@ Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).
 - [x] Compile gameplay scripts with Unity’s project compiler arguments. The batch Editor exited during startup.
 - [ ] User Play Mode check. Drill down and sideways while grounded. Release input, break contact, or fly to check that progress pauses and resumes. Spot ore through rock, check that it takes longer to drill than rock, and fly back up through the tunnel.
 
-Ore hauling, ship HP, extraction payouts, and upgrades are later milestones.
+## Ship HP
+
+- [x] Implement ship HP, timed damage, and the ship HP HUD.
+- [ ] User Play Mode check. Move the camera by drilling or flying, check that the rate changes at both wave starts, and verify that HP and its rate stop at zero.
+- [ ] End the run on ship destruction or successful extraction.
+
+Ore hauling, extraction payouts, and upgrades are later milestones.

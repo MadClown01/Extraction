@@ -13,6 +13,7 @@ namespace Views
 		[SerializeField] private Rigidbody2D rb;
 		private Vector2 input;
 		public event Action<Vector2, float> PhysicsStep;
+		public float SpeedMultiplier { private get; set; } = 1f;
 
 		private void Update()
 		{
@@ -36,12 +37,12 @@ namespace Views
 
 		private void FixedUpdate()
 		{
-			rb.AddForce(input * thrust);
+			rb.AddForce(input * (thrust * SpeedMultiplier));
 
 			// Clamp the player's total velocity to one maximum speed.
 			rb.linearVelocity = Vector2.ClampMagnitude(
 				rb.linearVelocity,
-				maxSpeed
+				maxSpeed * SpeedMultiplier
 			);
 			PhysicsStep?.Invoke(input, Time.fixedDeltaTime);
 		}

@@ -1,21 +1,14 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Domain;
 using Models;
 using Presenters;
 using Views;
 
 public class GameSceneBootstrapper : MonoBehaviour
 {
-	private const string BalancePrefsKey = "Extraction.Balance";
-	private const string ProgressPrefsKey = "Extraction.Progress";
-
-	[System.Serializable]
-	private struct SavedProgress
-	{
-		public int Balance;
-		public bool HasDrillUpgrade;
-		public bool HasShipHealthUpgrade;
-	}
+	private const int StartingMoney = 200;
+	private static (int Balance, TechUpgrade OwnedTech) sessionProgress;
 
 	[SerializeField] private int gridWidth = 20;
 	[SerializeField] private int gridHeight = 30;
@@ -35,25 +28,34 @@ public class GameSceneBootstrapper : MonoBehaviour
 	private ShipHealthModel shipHealthModel;
 	private RunHud runHud;
 
+	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+	private static void ResetSessionProgress()
+	{
+		sessionProgress = (StartingMoney, TechUpgrade.None);
+	}
+
 	private void Awake()
 	{
+		gamestateModel = new GamestateModel(sessionProgress.Balance, sessionProgress.OwnedTech);
+		runHud = new RunHud(gameObject.scene);
+		if (gamestateModel.HasWon)
+		{
+			StopRun();
+			runHud.ShowVictory(gamestateModel.Balance);
+			return;
+		}
+
 		var gridModel = new GridModel();
 		var gridPopulator = new GridPopulator(gridModel, gridWidth, gridHeight);
 		var gridPresenter = new GridPresenter(gridModel, gridView);
 
-		var savedProgress = PlayerPrefs.HasKey(ProgressPrefsKey)
-			? JsonUtility.FromJson<SavedProgress>(PlayerPrefs.GetString(ProgressPrefsKey))
-			: new SavedProgress { Balance = PlayerPrefs.GetInt(BalancePrefsKey) };
-		gamestateModel = new GamestateModel(savedProgress.Balance, savedProgress.HasDrillUpgrade,
-			savedProgress.HasShipHealthUpgrade);
-
 		playerModel = new PlayerModel(gamestateModel.DrillSpeed);
+		playerMovement.SpeedMultiplier = gamestateModel.MovementSpeed;
 		var playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, playerMovement, gridPresenter);
 
 		int healthBonus = gamestateModel.ShipHealthBonus;
 		int maxHealth = Mathf.Clamp(shipMaxHealth, 1, int.MaxValue - healthBonus) + healthBonus;
 		shipHealthModel = new ShipHealthModel(maxHealth);
-		runHud = new RunHud(gameObject.scene);
 		playerModel.OreHaulChanged += runHud.SetOreHaul;
 		runHud.SetOreHaul(playerModel.OreHaul);
 		runHud.SetBalance(gamestateModel.Balance);
@@ -85,45 +87,37 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	private void EndRun(bool extracted)
 	{
-		enabled = false;
-		playerMovement.gameObject.SetActive(false);
+		StopRun();
 
 		int payout = extracted ? gamestateModel.CreditExtraction(playerModel.OreHaul) : 0;
 		if (payout > 0)
-			SaveProgress();
+			UpdateSessionProgress();
 
-		runHud.ShowRunResult(extracted, payout, RestartRun, BuyDrillUpgrade, BuyShipHealthUpgrade);
-		runHud.UpdateUpgradeShop(gamestateModel);
+		runHud.ShowRunResult(extracted, payout, RestartRun, BuyTech);
+		runHud.UpdateTechTree(gamestateModel);
 	}
 
-	private void BuyDrillUpgrade()
+	private void StopRun()
 	{
-		if (!gamestateModel.TryBuyDrillUpgrade())
+		enabled = false;
+		playerMovement.gameObject.SetActive(false);
+	}
+
+	private void BuyTech(TechUpgrade upgrade)
+	{
+		if (!gamestateModel.TryBuyTech(upgrade))
 			return;
 
-		SaveProgress();
-		runHud.UpdateUpgradeShop(gamestateModel);
+		UpdateSessionProgress();
+		if (gamestateModel.HasWon)
+			runHud.ShowVictory(gamestateModel.Balance);
+		else
+			runHud.UpdateTechTree(gamestateModel);
 	}
 
-	private void BuyShipHealthUpgrade()
+	private void UpdateSessionProgress()
 	{
-		if (!gamestateModel.TryBuyShipHealthUpgrade())
-			return;
-
-		SaveProgress();
-		runHud.UpdateUpgradeShop(gamestateModel);
-	}
-
-	private void SaveProgress()
-	{
-		var progress = new SavedProgress
-		{
-			Balance = gamestateModel.Balance,
-			HasDrillUpgrade = gamestateModel.HasDrillUpgrade,
-			HasShipHealthUpgrade = gamestateModel.HasShipHealthUpgrade
-		};
-		PlayerPrefs.SetString(ProgressPrefsKey, JsonUtility.ToJson(progress));
-		PlayerPrefs.Save();
+		sessionProgress = (gamestateModel.Balance, gamestateModel.OwnedTech);
 	}
 
 	private void RestartRun()

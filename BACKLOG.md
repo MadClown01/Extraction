@@ -26,11 +26,13 @@ Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).
 
 ## Extraction payouts
 
-- [x] Pay out the haul on successful extraction and show the saved balance.
+- [x] Pay out the haul on successful extraction and show the balance.
 - [ ] User Play Mode check. Extract with ore, restart, and confirm the balance carries over. Lose a later run while carrying ore and verify the balance stays the same.
 
 ## Upgrades
 
-- [x] Sell permanent drill speed and max ship HP upgrades between runs.
-- [ ] User Play Mode check. Buy an upgrade, check the balance and ownership, then restart and verify the effect. Check that unaffordable and already owned upgrades cannot be purchased.
-- [ ] Implement the ultimate upgrade and win condition.
+- [x] Sell permanent drill speed, movement speed, and max ship HP upgrades in a connected tech tree between runs.
+- [ ] User Play Mode check. Buy a first-tier node and verify the balance, ownership, and next-run effect. Check that dependency links unlock later nodes.
+- [x] Add the ultimate upgrade and show victory when it is purchased.
+- [x] Keep progress in memory for the current play session.
+- [ ] User Play Mode check. Restart a run and confirm the balance and upgrades carry over. Buy the ultimate upgrade and verify Victory appears. Stop and re-enter Play Mode to confirm a fresh start at 200 with no upgrades.

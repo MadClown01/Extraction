@@ -1,29 +1,23 @@
 using System;
+using Domain;
 
 namespace Models
 {
 	public class GamestateModel
 	{
-		public const int DrillUpgradeCost = 5;
-		public const int ShipHealthUpgradeCost = 8;
-		public const float DrillUpgradeMultiplier = 1.5f;
-		public const int ShipHealthUpgradeBonus = 25;
-
 		private bool wasAtShip = true;
 
 		public int Balance { get; private set; }
-		public bool HasDrillUpgrade { get; private set; }
-		public bool HasShipHealthUpgrade { get; private set; }
-		public bool CanBuyDrillUpgrade => !HasDrillUpgrade && Balance >= DrillUpgradeCost;
-		public bool CanBuyShipHealthUpgrade => !HasShipHealthUpgrade && Balance >= ShipHealthUpgradeCost;
-		public float DrillSpeed => HasDrillUpgrade ? DrillUpgradeMultiplier : 1f;
-		public int ShipHealthBonus => HasShipHealthUpgrade ? ShipHealthUpgradeBonus : 0;
+		public TechUpgrade OwnedTech { get; private set; }
+		public bool HasWon => HasTech(TechUpgrade.Ultimate);
+		public float DrillSpeed => 1f + GetTechBonus(TechBranch.Drill) / 100f;
+		public float MovementSpeed => 1f + GetTechBonus(TechBranch.Movement) / 100f;
+		public int ShipHealthBonus => GetTechBonus(TechBranch.Ship);
 
-		public GamestateModel(int savedBalance, bool hasDrillUpgrade = false, bool hasShipHealthUpgrade = false)
+		public GamestateModel(int balance, TechUpgrade ownedTech = TechUpgrade.None)
 		{
-			Balance = Math.Max(0, savedBalance);
-			HasDrillUpgrade = hasDrillUpgrade;
-			HasShipHealthUpgrade = hasShipHealthUpgrade;
+			Balance = Math.Max(0, balance);
+			OwnedTech = ownedTech;
 		}
 
 		public int CreditExtraction(int oreHaul)
@@ -33,24 +27,36 @@ namespace Models
 			return payout;
 		}
 
-		public bool TryBuyDrillUpgrade()
+		public bool HasTech(TechUpgrade upgrade)
 		{
-			if (!CanBuyDrillUpgrade)
-				return false;
-
-			Balance -= DrillUpgradeCost;
-			HasDrillUpgrade = true;
-			return true;
+			return (OwnedTech & upgrade) == upgrade;
 		}
 
-		public bool TryBuyShipHealthUpgrade()
+		public bool TryBuyTech(TechUpgrade upgrade)
 		{
-			if (!CanBuyShipHealthUpgrade)
-				return false;
+			foreach (var node in TechTree.Nodes)
+			{
+				if (node.Upgrade != upgrade || HasTech(upgrade) || !HasTech(node.Prerequisites) || Balance < node.Cost)
+					continue;
 
-			Balance -= ShipHealthUpgradeCost;
-			HasShipHealthUpgrade = true;
-			return true;
+				Balance -= node.Cost;
+				OwnedTech |= upgrade;
+				return true;
+			}
+
+			return false;
+		}
+
+		private int GetTechBonus(TechBranch branch)
+		{
+			int bonus = 0;
+			foreach (var node in TechTree.Nodes)
+			{
+				if (node.Branch == branch && HasTech(node.Upgrade))
+					bonus += node.Bonus;
+			}
+
+			return bonus;
 		}
 
 		public bool UpdateShipProximity(bool isAtShip)

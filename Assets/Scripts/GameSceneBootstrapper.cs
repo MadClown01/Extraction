@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Models;
 using Presenters;
 using Views;
@@ -38,7 +39,16 @@ public class GameSceneBootstrapper : MonoBehaviour
 	private void Update()
 	{
 		if (shipHealthModel.AdvanceTime(Time.deltaTime))
+		{
 			UpdateShipHealthHud();
+			if (shipHealthModel.IsDestroyed)
+			{
+				playerMovement.gameObject.SetActive(false);
+				shipHealthHud.ShowGameOver(RestartRun);
+				enabled = false;
+				return;
+			}
+		}
 
 		if (gamestateModel is null)
 		{
@@ -55,6 +65,11 @@ public class GameSceneBootstrapper : MonoBehaviour
 	{
 		shipHealthHud.SetHealth(shipHealthModel.CurrentHealth, shipHealthModel.MaxHealth,
 			shipHealthModel.HealthChangePerSecond);
+	}
+
+	private void RestartRun()
+	{
+		SceneManager.LoadScene(gameObject.scene.buildIndex);
 	}
 
 	private void OnDestroy()

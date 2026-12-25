@@ -12,7 +12,10 @@ Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).
 ## Ship HP
 
 - [x] Implement ship HP, timed damage, and the ship HP HUD.
-- [ ] User Play Mode check. Move the camera by drilling or flying, check that the rate changes at both wave starts, and verify that HP and its rate stop at zero.
-- [ ] End the run on ship destruction or successful extraction.
+- [x] End the run on ship destruction and show the game-over screen.
+- [x] Add Restart to the game-over screen.
+- [ ] User Play Mode check. Move the camera to check that the HUD stays pinned, verify the initial drain and later increase, and check that game over stops movement and drilling.
+- [ ] User Play Mode check. Restart twice and verify that the player respawns, the dig site resets, and the ship starts at full HP each time.
+- [ ] End the run on successful extraction.
 
 Ore hauling, extraction payouts, and upgrades are later milestones.

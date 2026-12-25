@@ -1,4 +1,7 @@
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -74,9 +77,58 @@ namespace Views
 				: new Color32(86, 220, 164, 255);
 		}
 
+		public void ShowGameOver(UnityAction restartRun)
+		{
+			root.AddComponent<GraphicRaycaster>();
+			if (EventSystem.current == null)
+			{
+				root.AddComponent<EventSystem>();
+				root.AddComponent<InputSystemUIInputModule>();
+			}
+
+			var screen = CreateImage("Game Over Screen", root.transform, new Color32(17, 24, 31, 255));
+			SetBounds(screen.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+
+			var message = CreateCenteredText("Game Over Message", screen.transform,
+				"<size=42><b>Game Over</b></size>\nShip destroyed", 22, readout.color);
+			SetBounds(message.rectTransform, Vector2.zero, Vector2.one,
+				new Vector2(16, 80), new Vector2(-16, -16));
+
+			var buttonImage = CreateImage("Restart Button", screen.transform, new Color32(86, 220, 164, 255));
+			buttonImage.raycastTarget = true;
+			var center = new Vector2(0.5f, 0.5f);
+			SetBounds(buttonImage.rectTransform, center, center, new Vector2(-88, -68), new Vector2(88, -20));
+			var button = buttonImage.gameObject.AddComponent<Button>();
+			button.targetGraphic = buttonImage;
+			button.onClick.AddListener(() =>
+			{
+				button.interactable = false;
+				restartRun();
+			});
+
+			var label = CreateCenteredText("Restart Label", button.transform, "Restart", 20, screen.color);
+			label.fontStyle = FontStyle.Bold;
+			SetBounds(label.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+			button.Select();
+		}
+
 		public void Destroy()
 		{
 			Object.Destroy(root);
+		}
+
+		private Text CreateCenteredText(string name, Transform parent, string content, int fontSize, Color color)
+		{
+			var label = new GameObject(name, typeof(RectTransform), typeof(Text));
+			label.transform.SetParent(parent, false);
+			var text = label.GetComponent<Text>();
+			text.font = readout.font;
+			text.fontSize = fontSize;
+			text.alignment = TextAnchor.MiddleCenter;
+			text.color = color;
+			text.raycastTarget = false;
+			text.text = content;
+			return text;
 		}
 
 		private static Image CreateImage(string name, Transform parent, Color32 color)

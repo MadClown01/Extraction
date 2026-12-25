@@ -7,6 +7,15 @@ using Views;
 public class GameSceneBootstrapper : MonoBehaviour
 {
 	private const string BalancePrefsKey = "Extraction.Balance";
+	private const string ProgressPrefsKey = "Extraction.Progress";
+
+	[System.Serializable]
+	private struct SavedProgress
+	{
+		public int Balance;
+		public bool HasDrillUpgrade;
+		public bool HasShipHealthUpgrade;
+	}
 
 	[SerializeField] private int gridWidth = 20;
 	[SerializeField] private int gridHeight = 30;
@@ -32,11 +41,18 @@ public class GameSceneBootstrapper : MonoBehaviour
 		var gridPopulator = new GridPopulator(gridModel, gridWidth, gridHeight);
 		var gridPresenter = new GridPresenter(gridModel, gridView);
 
-		playerModel = new PlayerModel();
+		var savedProgress = PlayerPrefs.HasKey(ProgressPrefsKey)
+			? JsonUtility.FromJson<SavedProgress>(PlayerPrefs.GetString(ProgressPrefsKey))
+			: new SavedProgress { Balance = PlayerPrefs.GetInt(BalancePrefsKey) };
+		gamestateModel = new GamestateModel(savedProgress.Balance, savedProgress.HasDrillUpgrade,
+			savedProgress.HasShipHealthUpgrade);
+
+		playerModel = new PlayerModel(gamestateModel.DrillSpeed);
 		var playerPresenter = new PlayerPresenter(playerModel, playerView, playerCollision, playerMovement, gridPresenter);
 
-		gamestateModel = new GamestateModel(PlayerPrefs.GetInt(BalancePrefsKey));
-		shipHealthModel = new ShipHealthModel(Mathf.Max(1, shipMaxHealth));
+		int healthBonus = gamestateModel.ShipHealthBonus;
+		int maxHealth = Mathf.Clamp(shipMaxHealth, 1, int.MaxValue - healthBonus) + healthBonus;
+		shipHealthModel = new ShipHealthModel(maxHealth);
 		runHud = new RunHud(gameObject.scene);
 		playerModel.OreHaulChanged += runHud.SetOreHaul;
 		runHud.SetOreHaul(playerModel.OreHaul);
@@ -74,13 +90,40 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 		int payout = extracted ? gamestateModel.CreditExtraction(playerModel.OreHaul) : 0;
 		if (payout > 0)
-		{
-			PlayerPrefs.SetInt(BalancePrefsKey, gamestateModel.Balance);
-			PlayerPrefs.Save();
-			runHud.SetBalance(gamestateModel.Balance);
-		}
+			SaveProgress();
 
-		runHud.ShowRunResult(extracted, payout, gamestateModel.Balance, RestartRun);
+		runHud.ShowRunResult(extracted, payout, RestartRun, BuyDrillUpgrade, BuyShipHealthUpgrade);
+		runHud.UpdateUpgradeShop(gamestateModel);
+	}
+
+	private void BuyDrillUpgrade()
+	{
+		if (!gamestateModel.TryBuyDrillUpgrade())
+			return;
+
+		SaveProgress();
+		runHud.UpdateUpgradeShop(gamestateModel);
+	}
+
+	private void BuyShipHealthUpgrade()
+	{
+		if (!gamestateModel.TryBuyShipHealthUpgrade())
+			return;
+
+		SaveProgress();
+		runHud.UpdateUpgradeShop(gamestateModel);
+	}
+
+	private void SaveProgress()
+	{
+		var progress = new SavedProgress
+		{
+			Balance = gamestateModel.Balance,
+			HasDrillUpgrade = gamestateModel.HasDrillUpgrade,
+			HasShipHealthUpgrade = gamestateModel.HasShipHealthUpgrade
+		};
+		PlayerPrefs.SetString(ProgressPrefsKey, JsonUtility.ToJson(progress));
+		PlayerPrefs.Save();
 	}
 
 	private void RestartRun()

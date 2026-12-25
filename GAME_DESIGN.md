@@ -7,10 +7,11 @@ The player leaves their ship to mine and returns to it to extract.
 - The player flies back up through the tunnels to reach the ship. Flight is unlimited, and ship HP limits time underground.
 - More valuable minerals lie deeper underground. Enemies target only the ship. For the proof of concept, the waves are represented by ship HP dropping faster as the run goes on.
 - During the run, the HUD always shows remaining ship HP, its current rate of change, the amount of ore carried, and the money balance.
-- The prototype starts at 100 HP, loses 1 HP per second from the start, and loses 2 HP per second starting at 50 seconds.
+- The prototype has 100 base ship HP, loses 1 HP per second from the start, and loses 2 HP per second starting at 50 seconds.
 - After leaving the ship, returning to it while it still has HP immediately ends the run in a successful extraction. If the ship is destroyed first, the player dies and the game-over screen explains why the run ended.
 - A successful extraction pays one unit of money per ore in the prototype. Ship destruction forfeits the current haul. The banked balance carries across runs and is saved locally between sessions.
-- Between runs, the player can spend money on upgrades that increase drilling speed or maximum ship HP. Buying the ultimate upgrade at a fixed price wins the game.
+- After either run outcome, the player can buy a one-time 50% drill speed increase for 5 money and a one-time 25 max ship HP increase for 8 money. Purchases apply from the next run and are saved with the balance.
+- Buying the ultimate upgrade at a fixed price wins the game.
 - The player can restart after a successful extraction or game over. Each run starts at a fresh dig site with the ship at full HP.
 - In the proof of concept, repeated shallow runs can earn enough to win. Diving deeper earns money faster.
 

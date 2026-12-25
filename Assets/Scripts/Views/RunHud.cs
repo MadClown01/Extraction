@@ -1,3 +1,4 @@
+using Models;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -15,6 +16,9 @@ namespace Views
 		private readonly Text oreReadout;
 		private readonly Text balanceReadout;
 		private readonly Image fill;
+		private Text shopBalance;
+		private Button drillUpgrade;
+		private Button shipHealthUpgrade;
 
 		public RunHud(Scene scene)
 		{
@@ -99,7 +103,8 @@ namespace Views
 			balanceReadout.text = $"MONEY   {balance:N0}";
 		}
 
-		public void ShowRunResult(bool extracted, int payout, int balance, UnityAction restartRun)
+		public void ShowRunResult(bool extracted, int payout, UnityAction restartRun, UnityAction buyDrillUpgrade,
+			UnityAction buyShipHealthUpgrade)
 		{
 			root.AddComponent<GraphicRaycaster>();
 			if (EventSystem.current == null)
@@ -112,33 +117,71 @@ namespace Views
 			SetBounds(screen.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
 			string result = extracted
-				? $"<size=42><b>Extraction Successful</b></size>\nPayout +{payout:N0}   Balance {balance:N0}"
+				? $"<size=42><b>Extraction Successful</b></size>\nPayout +{payout:N0}"
 				: "<size=42><b>Game Over</b></size>\nShip destroyed";
 			var message = CreateText("Run Result Message", screen.transform, result, 22, readout.color);
-			SetBounds(message.rectTransform, Vector2.zero, Vector2.one,
-				new Vector2(16, 80), new Vector2(-16, -16));
+			var middleLeft = new Vector2(0, 0.5f);
+			var middleRight = new Vector2(1, 0.5f);
+			SetBounds(message.rectTransform, middleLeft, middleRight, new Vector2(16, 48), new Vector2(-16, 152));
 
-			var buttonImage = CreateImage("Restart Button", screen.transform, new Color32(86, 220, 164, 255));
-			buttonImage.raycastTarget = true;
-			var center = new Vector2(0.5f, 0.5f);
-			SetBounds(buttonImage.rectTransform, center, center, new Vector2(-88, -68), new Vector2(88, -20));
-			var button = buttonImage.gameObject.AddComponent<Button>();
-			button.targetGraphic = buttonImage;
-			button.onClick.AddListener(() =>
+			shopBalance = CreateText("Shop Balance", screen.transform, string.Empty, 20, readout.color);
+			SetBounds(shopBalance.rectTransform, middleLeft, middleRight, new Vector2(16, 14), new Vector2(-16, 44));
+			drillUpgrade = CreateResultButton("Drill Upgrade", screen.transform, 304, -16);
+			drillUpgrade.onClick.AddListener(buyDrillUpgrade);
+			shipHealthUpgrade = CreateResultButton("Ship HP Upgrade", screen.transform, 304, -66);
+			shipHealthUpgrade.onClick.AddListener(buyShipHealthUpgrade);
+
+			var restart = CreateResultButton("Restart", screen.transform, 176, -126);
+			restart.image.color = new Color32(86, 220, 164, 255);
+			var restartLabel = restart.GetComponentInChildren<Text>();
+			restartLabel.text = "Restart";
+			restartLabel.color = screen.color;
+			restart.onClick.AddListener(() =>
 			{
-				button.interactable = false;
+				restart.interactable = false;
+				drillUpgrade.interactable = false;
+				shipHealthUpgrade.interactable = false;
 				restartRun();
 			});
+			restart.Select();
+		}
 
-			var label = CreateText("Restart Label", button.transform, "Restart", 20, screen.color);
-			label.fontStyle = FontStyle.Bold;
-			SetBounds(label.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-			button.Select();
+		public void UpdateUpgradeShop(GamestateModel progress)
+		{
+			shopBalance.text = $"Balance {progress.Balance:N0}";
+			SetUpgradeButton(drillUpgrade, $"Drill speed +{GamestateModel.DrillUpgradeMultiplier - 1f:P0}",
+				GamestateModel.DrillUpgradeCost, progress.HasDrillUpgrade, progress.CanBuyDrillUpgrade);
+			SetUpgradeButton(shipHealthUpgrade, $"Max ship HP +{GamestateModel.ShipHealthUpgradeBonus}",
+				GamestateModel.ShipHealthUpgradeCost, progress.HasShipHealthUpgrade, progress.CanBuyShipHealthUpgrade);
 		}
 
 		public void Destroy()
 		{
 			Object.Destroy(root);
+		}
+
+		private Button CreateResultButton(string name, Transform parent, float width, float y)
+		{
+			var image = CreateImage(name, parent, new Color32(52, 65, 77, 255));
+			image.raycastTarget = true;
+			var center = new Vector2(0.5f, 0.5f);
+			SetBounds(image.rectTransform, center, center, new Vector2(-width / 2f, y - 22),
+				new Vector2(width / 2f, y + 22));
+
+			var button = image.gameObject.AddComponent<Button>();
+			button.targetGraphic = image;
+
+			var label = CreateText("Label", button.transform, string.Empty, 18, readout.color);
+			label.fontStyle = FontStyle.Bold;
+			SetBounds(label.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+			return button;
+		}
+
+		private static void SetUpgradeButton(Button button, string benefit, int cost, bool owned, bool canBuy)
+		{
+			string status = owned ? "Owned" : $"Cost {cost:N0}";
+			button.GetComponentInChildren<Text>().text = $"{benefit}   ·   {status}";
+			button.interactable = canBuy;
 		}
 
 		private Text CreateText(string name, Transform parent, string content, int fontSize, Color color,

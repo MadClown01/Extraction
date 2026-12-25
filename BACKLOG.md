@@ -29,4 +29,8 @@ Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).
 - [x] Pay out the haul on successful extraction and show the saved balance.
 - [ ] User Play Mode check. Extract with ore, restart, and confirm the balance carries over. Lose a later run while carrying ore and verify the balance stays the same.
 
-Upgrades are a later milestone.
+## Upgrades
+
+- [x] Sell permanent drill speed and max ship HP upgrades between runs.
+- [ ] User Play Mode check. Buy an upgrade, check the balance and ownership, then restart and verify the effect. Check that unaffordable and already owned upgrades cannot be purchased.
+- [ ] Implement the ultimate upgrade and win condition.

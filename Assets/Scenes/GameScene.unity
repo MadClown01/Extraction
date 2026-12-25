@@ -607,10 +607,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90daddbc2f04c2741bcb55b000d979ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSceneBootstrapper
-  gridWidth: 20
-  gridHeight: 30
+  gridWidth: 96
+  gridHeight: 160
+  skyHeight: 24
   extractionRadius: 1.25
   gridView: {fileID: 701952454}
+  cameraFollow: {fileID: 519420033}
   playerView: {fileID: 128322469}
   playerCollision: {fileID: 128322468}
   playerMovement: {fileID: 128322467}
@@ -782,6 +784,8 @@ MonoBehaviour:
   TilePrefabAir: {fileID: 6206578866722062029, guid: 6ddaf0c86fcf642468b32898b292d1d4, type: 3}
   TilePrefabRock: {fileID: 6206578866722062029, guid: f02b8556a941b2d4199fe24d7877d532, type: 3}
   TilePrefabOre: {fileID: 6206578866722062029, guid: 9d404c5e5361ef443b5d67b10c28e2ac, type: 3}
+  skyBackground: {fileID: 80913499}
+  rockBackground: {fileID: 1643054518}
 --- !u!1 &1643054517
 GameObject:
   m_ObjectHideFlags: 0

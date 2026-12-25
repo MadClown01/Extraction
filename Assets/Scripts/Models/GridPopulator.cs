@@ -7,12 +7,13 @@ namespace Models
 		public GridPopulator(GridModel gridModel, int width, int height)
 		{
 			TileModel[,] blocks = new TileModel[width, height];
+			var random = new System.Random();
 
 			for (int x = 0; x < width; x++)
 			{
 				for (int y = 0; y < height; y++)
 				{
-					var rng = new System.Random().Next(0, 100);
+					var rng = random.Next(0, 100);
 					TileTypeEnum tileType;
 					if (rng < 10)
 					{

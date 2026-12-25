@@ -2,9 +2,10 @@
 
 The player leaves their ship to mine and returns to it to extract.
 
+- The dig site is a wide, deep grid below a continuous surface. Invisible, undrillable boundaries keep the player inside the site above and below ground.
 - While grounded, the player mines rock and ore by moving into tiles from above or from the side. Harder tiles take longer to drill, and partial drilling progress persists when the player breaks contact.
 - Ore is visible through intervening rock within the camera view. The tile type reveals the mineral and its hardness. Breaking an ore tile adds one unit to the haul. Each run starts with an empty haul, and the proof of concept has no carry limit.
-- The player flies back up through the tunnels to reach the ship. Flight is unlimited, and ship HP limits time underground.
+- The player flies back up through the tunnels to reach the ship. Flight uses no fuel, and ship HP limits time underground.
 - More valuable minerals lie deeper underground. Enemies target only the ship. For the proof of concept, the waves are represented by ship HP dropping faster as the run goes on.
 - During the run, the HUD always shows remaining ship HP, its current rate of change, the amount of ore carried, and the money balance.
 - The prototype has 100 base ship HP, loses 1 HP per second from the start, and loses 2 HP per second starting at 50 seconds.

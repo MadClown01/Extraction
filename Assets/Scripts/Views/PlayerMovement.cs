@@ -14,6 +14,7 @@ namespace Views
 		private Vector2 input;
 		public event Action<Vector2, float> PhysicsStep;
 		public float SpeedMultiplier { private get; set; } = 1f;
+		public Vector2 Position => rb.position;
 
 		private void Update()
 		{

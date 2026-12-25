@@ -11,13 +11,15 @@ public class GameSceneBootstrapper : MonoBehaviour
 	private const int MoneyCheatAmount = 100;
 	private static (int Balance, TechUpgrade OwnedTech) sessionProgress;
 
-	[SerializeField] private int gridWidth = 20;
-	[SerializeField] private int gridHeight = 30;
+	[SerializeField, Min(2)] private int gridWidth = 96;
+	[SerializeField, Min(1)] private int gridHeight = 160;
+	[SerializeField, Min(5f)] private float skyHeight = 24f;
 	[SerializeField, Min(1)] private int shipMaxHealth = 100;
 	[SerializeField, Min(0.1f)] private float extractionRadius = 1.25f;
 
 	// Views
 	[SerializeField] private GridView gridView;
+	[SerializeField] private CameraFollow cameraFollow;
 	[SerializeField] private PlayerView playerView;
 	[SerializeField] private PlayerCollision playerCollision;
 	[SerializeField] private PlayerMovement playerMovement;
@@ -25,6 +27,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	// Models
 	private GamestateModel gamestateModel;
+	private GridPresenter gridPresenter;
 	private PlayerModel playerModel;
 	private ShipHealthModel shipHealthModel;
 	private RunHud runHud;
@@ -48,8 +51,11 @@ public class GameSceneBootstrapper : MonoBehaviour
 		}
 
 		var gridModel = new GridModel();
-		var gridPopulator = new GridPopulator(gridModel, gridWidth, gridHeight);
-		var gridPresenter = new GridPresenter(gridModel, gridView);
+		new GridPopulator(gridModel, Mathf.Max(2, gridWidth), Mathf.Max(1, gridHeight));
+		gridPresenter = new GridPresenter(gridModel, gridView, ship.position.x, Mathf.Max(5f, skyHeight));
+		gridView.ConfigureWorld(gridPresenter.WorldBounds, GridPresenter.SurfaceY);
+		cameraFollow.Configure(gridPresenter.WorldBounds);
+		UpdateTerrain();
 
 		playerModel = new PlayerModel(gamestateModel.DrillSpeed);
 		playerMovement.SpeedMultiplier = gamestateModel.MovementSpeed;
@@ -92,6 +98,18 @@ public class GameSceneBootstrapper : MonoBehaviour
 		bool isAtShip = offsetFromShip.sqrMagnitude <= extractionRadius * extractionRadius;
 		if (gamestateModel.UpdateShipProximity(isAtShip))
 			EndRun(extracted: true);
+	}
+
+	private void FixedUpdate()
+	{
+		if (!runEnded)
+			UpdateTerrain();
+	}
+
+	private void UpdateTerrain()
+	{
+		Vector2 playerPosition = playerMovement.Position;
+		gridPresenter.UpdateLoadedChunks(cameraFollow.GetViewport(playerPosition), playerPosition);
 	}
 
 	private void UpdateShipHealthHud()

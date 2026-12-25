@@ -5,6 +5,12 @@
 - [x] Enable Rigidbody2D interpolation on the player to smooth camera scrolling.
 - [ ] Compare idle, flight, and restart frame times in Unity. Check scrolling after enabling interpolation and use CPU/GPU timings to identify remaining frame costs.
 
+## Larger dig site
+
+- [x] Prototype a configurable 96 × 160 grid. Center the ship and spawn, derive collision and camera limits from the same world bounds, and extend background coverage.
+- [x] Keep terrain and drilling progress in the grid model. Reuse tile views and colliders in buffered chunks around the viewport and player.
+- [ ] Check boundary collisions and camera framing across viewport sizes. Verify mined and partially drilled cells survive leaving and reentering a chunk. Profile startup, restart, and chunk crossings.
+
 ## Next milestone — Mining proof of concept
 
 Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).

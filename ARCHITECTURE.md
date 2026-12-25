@@ -12,4 +12,5 @@
 
 ## Grid and world coordinates
 
-- Tiles store a [`GridPosition`](Assets/Scripts/Domain/GridPosition.cs) with Y increasing downward. Unity world Y increases upward. [`GridPresenter`](Assets/Scripts/Presenters/GridPresenter.cs) converts between the two, asks `GridView` to spawn each tile, and records the model for each spawned view.
+- Tiles store a [`GridPosition`](Assets/Scripts/Domain/GridPosition.cs) with Y increasing downward. Unity world Y increases upward. [`GridPresenter`](Assets/Scripts/Presenters/GridPresenter.cs) converts between the two and binds occupied cells in loaded chunks to views rented from `GridView`.
+- `GridModel` retains mined cells and partial drill progress when chunks unload. The camera and boundary colliders use the bounds calculated by the grid presenter.

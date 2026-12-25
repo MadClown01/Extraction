@@ -20,11 +20,11 @@ namespace Models
 			OwnedTech = ownedTech;
 		}
 
-		public int CreditExtraction(int oreHaul)
+		public int CreditMoney(int amount)
 		{
-			int payout = Math.Clamp(oreHaul, 0, int.MaxValue - Balance);
-			Balance += payout;
-			return payout;
+			int credit = Math.Clamp(amount, 0, int.MaxValue - Balance);
+			Balance += credit;
+			return credit;
 		}
 
 		public bool HasTech(TechUpgrade upgrade)

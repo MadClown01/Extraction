@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Domain;
 using Models;
@@ -7,7 +8,7 @@ using Views;
 
 public class GameSceneBootstrapper : MonoBehaviour
 {
-	private const int StartingMoney = 200;
+	private const int MoneyCheatAmount = 100;
 	private static (int Balance, TechUpgrade OwnedTech) sessionProgress;
 
 	[SerializeField] private int gridWidth = 20;
@@ -27,11 +28,12 @@ public class GameSceneBootstrapper : MonoBehaviour
 	private PlayerModel playerModel;
 	private ShipHealthModel shipHealthModel;
 	private RunHud runHud;
+	private bool runEnded;
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 	private static void ResetSessionProgress()
 	{
-		sessionProgress = (StartingMoney, TechUpgrade.None);
+		sessionProgress = (0, TechUpgrade.None);
 	}
 
 	private void Awake()
@@ -41,7 +43,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 		if (gamestateModel.HasWon)
 		{
 			StopRun();
-			runHud.ShowVictory(gamestateModel.Balance);
+			ShowVictory();
 			return;
 		}
 
@@ -64,6 +66,19 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	private void Update()
 	{
+		if (Keyboard.current?.digit1Key.wasPressedThisFrame == true)
+		{
+			gamestateModel.CreditMoney(MoneyCheatAmount);
+			UpdateSessionProgress();
+			if (runEnded)
+				runHud.UpdateTechTree(gamestateModel);
+			else
+				runHud.SetBalance(gamestateModel.Balance);
+		}
+
+		if (runEnded)
+			return;
+
 		if (shipHealthModel.AdvanceTime(Time.deltaTime))
 			UpdateShipHealthHud();
 
@@ -89,7 +104,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 	{
 		StopRun();
 
-		int payout = extracted ? gamestateModel.CreditExtraction(playerModel.OreHaul) : 0;
+		int payout = extracted ? gamestateModel.CreditMoney(playerModel.OreHaul) : 0;
 		if (payout > 0)
 			UpdateSessionProgress();
 
@@ -99,7 +114,7 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	private void StopRun()
 	{
-		enabled = false;
+		runEnded = true;
 		playerMovement.gameObject.SetActive(false);
 	}
 
@@ -110,9 +125,15 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 		UpdateSessionProgress();
 		if (gamestateModel.HasWon)
-			runHud.ShowVictory(gamestateModel.Balance);
+			ShowVictory();
 		else
 			runHud.UpdateTechTree(gamestateModel);
+	}
+
+	private void ShowVictory()
+	{
+		enabled = false;
+		runHud.ShowVictory(gamestateModel.Balance, StartNewGame);
 	}
 
 	private void UpdateSessionProgress()
@@ -122,7 +143,14 @@ public class GameSceneBootstrapper : MonoBehaviour
 
 	private void RestartRun()
 	{
+		enabled = false;
 		SceneManager.LoadScene(gameObject.scene.buildIndex);
+	}
+
+	private void StartNewGame()
+	{
+		ResetSessionProgress();
+		RestartRun();
 	}
 
 	private void OnDestroy()

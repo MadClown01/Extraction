@@ -9,9 +9,9 @@ The player leaves their ship to mine and returns to it to extract.
 - During the run, the HUD always shows remaining ship HP, its current rate of change, the amount of ore carried, and the money balance.
 - The prototype has 100 base ship HP, loses 1 HP per second from the start, and loses 2 HP per second starting at 50 seconds.
 - After leaving the ship, returning to it while it still has HP immediately ends the run in a successful extraction. If the ship is destroyed first, the player dies and the game-over screen explains why the run ended.
-- Each game launch starts fresh with 200 money for testing. Money and upgrades carry across runs within that play session. A successful extraction pays one unit of money per ore in the prototype. Ship destruction forfeits the current haul.
+- A new game starts with zero money and no upgrades. Money and upgrades carry across runs within that play session. A successful extraction pays one unit of money per ore in the prototype. Ship destruction forfeits the current haul.
 - After either run outcome, the player can spend money on three tiers each of ship HP, movement speed, and drill speed. The final ship HP and drill tiers also require the first movement tier. Bonuses stack within each branch and apply from the next run.
-- The ultimate upgrade requires the final tier of all three branches and costs 50 money. Buying it wins the game immediately.
+- The ultimate upgrade requires the final tier of all three branches and costs 50 money. Buying it wins the game immediately. The player can start a new game from Victory.
 - The player can restart after a successful extraction or game over. Each run starts at a fresh dig site with the ship at full HP.
 - In the proof of concept, repeated shallow runs can earn enough to win. Diving deeper earns money faster.
 

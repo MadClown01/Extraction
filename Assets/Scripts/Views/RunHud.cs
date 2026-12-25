@@ -109,14 +109,7 @@ namespace Views
 
 		public void ShowRunResult(bool extracted, int payout, UnityAction restartRun, Action<TechUpgrade> buyTech)
 		{
-			root.GetComponent<CanvasScaler>().screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-			root.AddComponent<GraphicRaycaster>();
-			if (EventSystem.current == null)
-			{
-				root.AddComponent<EventSystem>();
-				root.AddComponent<InputSystemUIInputModule>();
-			}
-
+			PrepareResultInput();
 			var screen = CreateImage("Run Result Screen", root.transform, new Color32(17, 24, 31, 255));
 			runResultScreen = screen.gameObject;
 			SetBounds(screen.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
@@ -210,9 +203,9 @@ namespace Views
 			}
 		}
 
-		public void ShowVictory(int balance)
+		public void ShowVictory(int balance, UnityAction startNewGame)
 		{
-			root.GetComponent<CanvasScaler>().screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+			PrepareResultInput();
 			if (runResultScreen != null)
 				runResultScreen.SetActive(false);
 
@@ -224,11 +217,36 @@ namespace Views
 			var message = CreateText("Victory Message", screen.transform,
 				$"Ultimate upgrade purchased\nBalance {balance:N0}", 22, readout.color);
 			PlaceRect(message.rectTransform, new Vector2(0, -26), new Vector2(430, 72));
+
+			var newGame = CreateResultButton("New Game", screen.transform, new Vector2(0, -100), new Vector2(176, 44));
+			newGame.image.color = GetBranchColor(TechBranch.Ultimate);
+			var label = newGame.GetComponentInChildren<Text>();
+			label.text = "New Game";
+			label.color = screen.color;
+			newGame.onClick.AddListener(() =>
+			{
+				newGame.interactable = false;
+				startNewGame();
+			});
+			newGame.Select();
 		}
 
 		public void Destroy()
 		{
 			UnityEngine.Object.Destroy(root);
+		}
+
+		private void PrepareResultInput()
+		{
+			root.GetComponent<CanvasScaler>().screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+			if (!root.TryGetComponent<GraphicRaycaster>(out _))
+				root.AddComponent<GraphicRaycaster>();
+
+			if (EventSystem.current == null)
+			{
+				root.AddComponent<EventSystem>();
+				root.AddComponent<InputSystemUIInputModule>();
+			}
 		}
 
 		private Button CreateResultButton(string name, Transform parent, Vector2 position, Vector2 size)

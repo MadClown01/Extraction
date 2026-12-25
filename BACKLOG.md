@@ -35,4 +35,5 @@ Follow the mining rules in [GAME_DESIGN.md](GAME_DESIGN.md).
 - [ ] User Play Mode check. Buy a first-tier node and verify the balance, ownership, and next-run effect. Check that dependency links unlock later nodes.
 - [x] Add the ultimate upgrade and show victory when it is purchased.
 - [x] Keep progress in memory for the current play session.
-- [ ] User Play Mode check. Restart a run and confirm the balance and upgrades carry over. Buy the ultimate upgrade and verify Victory appears. Stop and re-enter Play Mode to confirm a fresh start at 200 with no upgrades.
+- [x] Add New Game to Victory and bind the 100-money test cheat to the 1 key.
+- [ ] User Play Mode check. Start at zero, press 1 twice, and buy through the tree. Choose New Game from Victory and confirm the balance, upgrades, and victory reset. Restarting a run before victory should carry over money and upgrades.
